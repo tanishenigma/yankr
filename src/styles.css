@@ -123,3 +123,4 @@ dialog.help dd{color:var(--subtext1);line-height:1.5}
 dialog.help dd b{color:var(--text);font-weight:600}
 dialog.help kbd{font-size:12px;padding:1px 6px;border-radius:5px;background:var(--surface0);color:var(--blue);border:1px solid var(--surface1);border-bottom-width:2px}
 @media (max-width:700px){dialog.help .help-grid{grid-template-columns:1fr;gap:20px}dialog.help dl{grid-template-columns:1fr}dialog.help dt{padding-bottom:0;border-top:1px solid var(--surface0)}dialog.help dd{border-top:0;padding-top:4px}}
+@media (max-width:600px){.stage{padding-top:9vh}.panel{border-radius:12px}}

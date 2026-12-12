@@ -90,11 +90,13 @@ code { font-family: var(--m-mono); font-size: .9em; color: var(--pink); }
 }
 
 @media (max-width: 760px) {
-  .manual-layout { grid-template-columns: 1fr; gap: 16px; padding: 12px 16px 60px; }
+  .manual-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 12px 16px 60px; }
   .toc { top: 0; max-height: none; overflow: visible; z-index: 5; background: var(--base); margin: 0 -16px; padding: 8px 16px; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid var(--surface0); }
   .toc-home { margin: 0; }
-  .toc ol { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-  .toc a { padding: 4px 10px; border-left: 0; border-bottom: 2px solid transparent; border-radius: 4px; }
+  .toc { min-width: 0; }
+  .toc ol { display: flex; flex: 1; min-width: 0; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .toc li { flex: none; }
+  .toc a { white-space: nowrap; padding: 4px 10px; border-left: 0; border-bottom: 2px solid transparent; border-radius: 4px; }
   .toc a.active { border-bottom-color: var(--mauve); }
   .toc-title { display: none; }
   .manual-card { padding: 24px 16px; border-radius: 10px; }
@@ -102,6 +104,13 @@ code { font-family: var(--m-mono); font-size: .9em; color: var(--pink); }
   .sl-help { display: none; }
   .lesson table { font-size: 14px; }
   .lesson td:first-child { white-space: normal; }
+  /* reference: keys stack above the title so long keybinds never push the page wider */
+  .lesson .ref-table, .lesson .ref-table tbody, .lesson .ref-table tr, .lesson .ref-table td { display: block; width: auto; }
+  .lesson .ref-table tr { padding: 6px 0; border-bottom: 1px solid var(--surface0); }
+  .lesson .ref-table td { padding: 1px 4px; overflow-wrap: anywhere; }
+  .lesson .ref-table td.ref-keys { width: auto; white-space: normal; }
+  .ref-human { display: block; margin: 2px 0 0; }
+  .lesson { overflow-wrap: anywhere; }
 }
 
 /* reference */
