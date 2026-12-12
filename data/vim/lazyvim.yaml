@@ -1,0 +1,1008 @@
+# LazyVim default keymaps (snacks.nvim picker era). Leader = <space>.
+- id: lv-find-files
+  editor: vim
+  keys: "<leader><space>"
+  mode: normal
+  scope: lazyvim
+  title: "Find files (root dir)"
+  intents: ["find file", "open file", "search files by name", "fuzzy find file", "quick open", "go to file"]
+  tier: 1
+  popularity: 95
+  lesson: 09-lazyvim
+
+- id: lv-ff
+  editor: vim
+  keys: "<leader>ff"
+  mode: normal
+  scope: lazyvim
+  title: "Find files (root dir)"
+  intents: ["find file", "search file by name", "open file in project", "fuzzy file finder"]
+  tier: 2
+  popularity: 80
+
+- id: lv-ff-cwd
+  editor: vim
+  keys: "<leader>fF"
+  mode: normal
+  scope: lazyvim
+  title: "Find files (cwd)"
+  intents: ["find file in current directory", "search files in working directory", "open file from cwd", "fuzzy find in cwd"]
+  tier: 3
+  popularity: 40
+
+- id: lv-fr
+  editor: vim
+  keys: "<leader>fr"
+  mode: normal
+  scope: lazyvim
+  title: "Recent files"
+  intents: ["recent files", "open recently used file", "file history", "reopen file", "previously opened files"]
+  tier: 1
+  popularity: 80
+  lesson: 09-lazyvim
+
+- id: lv-fb
+  editor: vim
+  keys: "<leader>fb"
+  mode: normal
+  scope: lazyvim
+  title: "Find buffers"
+  intents: ["list open buffers", "switch buffer", "find open file", "pick buffer", "show open files"]
+  tier: 2
+  popularity: 65
+
+- id: lv-buffers-comma
+  editor: vim
+  keys: "<leader>,"
+  mode: normal
+  scope: lazyvim
+  title: "Switch buffer"
+  intents: ["switch buffer", "list open buffers", "pick open file", "jump to buffer"]
+  tier: 2
+  popularity: 60
+
+- id: lv-fc
+  editor: vim
+  keys: "<leader>fc"
+  mode: normal
+  scope: lazyvim
+  title: "Find config file"
+  intents: ["open config", "edit configuration", "find config file", "open settings"]
+  tier: 3
+  popularity: 45
+
+- id: lv-fg
+  editor: vim
+  keys: "<leader>fg"
+  mode: normal
+  scope: lazyvim
+  title: "Find git files"
+  intents: ["find git files", "search tracked files", "open file in repo", "how to find git files"]
+  tier: 3
+  popularity: 40
+
+- id: lv-fn
+  editor: vim
+  keys: "<leader>fn"
+  mode: normal
+  scope: lazyvim
+  title: "New file"
+  intents: ["new file", "create file", "empty buffer", "start new document"]
+  tier: 2
+  popularity: 50
+
+- id: lv-fp
+  editor: vim
+  keys: "<leader>fp"
+  mode: normal
+  scope: lazyvim
+  title: "Projects"
+  intents: ["switch project", "open project", "recent projects", "project list"]
+  tier: 3
+  popularity: 40
+
+- id: lv-grep
+  editor: vim
+  keys: "<leader>/"
+  mode: normal
+  scope: lazyvim
+  title: "Grep (root dir)"
+  intents: ["search text in project", "grep", "find in files", "search all files", "live grep", "full text search"]
+  tier: 1
+  popularity: 90
+  lesson: 09-lazyvim
+
+- id: lv-sg
+  editor: vim
+  keys: "<leader>sg"
+  mode: normal
+  scope: lazyvim
+  title: "Grep (root dir)"
+  intents: ["grep project", "search text in files", "find string in project", "live grep"]
+  tier: 2
+  popularity: 70
+
+- id: lv-sw
+  editor: vim
+  keys: "<leader>sw"
+  mode: normal
+  scope: lazyvim
+  title: "Search word under cursor"
+  intents: ["search word under cursor", "find usages of word", "grep current word", "search selection"]
+  tier: 2
+  popularity: 60
+
+- id: lv-sk
+  editor: vim
+  keys: "<leader>sk"
+  mode: normal
+  scope: lazyvim
+  title: "Search keymaps"
+  intents: ["list keymaps", "show shortcuts", "search keybindings", "find key mapping"]
+  tier: 2
+  popularity: 60
+
+- id: lv-sh
+  editor: vim
+  keys: "<leader>sh"
+  mode: normal
+  scope: lazyvim
+  title: "Search help pages"
+  intents: ["search help", "open documentation", "find help topic", "read manual"]
+  tier: 2
+  popularity: 55
+
+- id: lv-sb
+  editor: vim
+  keys: "<leader>sb"
+  mode: normal
+  scope: lazyvim
+  title: "Search buffer lines"
+  intents: ["search in current file", "find line in buffer", "fuzzy search lines", "search this file"]
+  tier: 2
+  popularity: 50
+
+- id: lv-sd
+  editor: vim
+  keys: "<leader>sd"
+  mode: normal
+  scope: lazyvim
+  title: "Search diagnostics"
+  intents: ["list diagnostics", "search errors", "find warnings", "show problems"]
+  tier: 3
+  popularity: 45
+
+- id: lv-ss
+  editor: vim
+  keys: "<leader>ss"
+  mode: normal
+  scope: lazyvim
+  title: "LSP symbols"
+  intents: ["go to symbol", "list symbols", "outline", "find function in file", "document symbols"]
+  tier: 2
+  popularity: 55
+
+- id: lv-search-replace
+  editor: vim
+  keys: "<leader>sr"
+  mode: normal
+  scope: lazyvim
+  title: "Search and replace (grug-far)"
+  intents: ["search and replace in project", "find and replace across files", "replace in all files", "global replace"]
+  tier: 2
+  popularity: 60
+
+- id: lv-search-resume
+  editor: vim
+  keys: "<leader>sR"
+  mode: normal
+  scope: lazyvim
+  title: "Resume last search"
+  intents: ["resume search", "reopen last picker", "continue previous search", "resume last search"]
+  tier: 3
+  popularity: 40
+
+- id: lv-sm
+  editor: vim
+  keys: "<leader>sm"
+  mode: normal
+  scope: lazyvim
+  title: "Search marks"
+  intents: ["list marks", "jump to mark", "search bookmarks", "search marks"]
+  tier: 3
+  popularity: 35
+
+- id: lv-sreg
+  editor: vim
+  keys: "<leader>s\""
+  mode: normal
+  scope: lazyvim
+  title: "Search registers"
+  intents: ["list registers", "show clipboard history", "view yanked text", "search registers"]
+  tier: 3
+  popularity: 35
+
+- id: lv-cmd-history
+  editor: vim
+  keys: "<leader>:"
+  mode: normal
+  scope: lazyvim
+  title: "Command history"
+  intents: ["command history", "previous commands", "rerun command", "how to command history"]
+  tier: 3
+  popularity: 40
+
+- id: lv-commands
+  editor: vim
+  keys: "<leader>sC"
+  mode: normal
+  scope: lazyvim
+  title: "Search commands"
+  intents: ["list commands", "command palette", "search commands", "run command"]
+  tier: 3
+  popularity: 40
+
+- id: lv-colorschemes
+  editor: vim
+  keys: "<leader>uC"
+  mode: normal
+  scope: lazyvim
+  title: "Colorschemes"
+  intents: ["change theme", "pick colorscheme", "switch color theme", "preview themes"]
+  tier: 3
+  popularity: 45
+
+- id: lv-explorer
+  editor: vim
+  keys: "<leader>e"
+  mode: normal
+  scope: lazyvim
+  title: "File explorer (root dir)"
+  intents: ["file explorer", "file tree", "sidebar", "toggle explorer", "browse files", "show project tree"]
+  tier: 1
+  popularity: 90
+  lesson: 09-lazyvim
+
+- id: lv-explorer-cwd
+  editor: vim
+  keys: "<leader>E"
+  mode: normal
+  scope: lazyvim
+  title: "File explorer (cwd)"
+  intents: ["file explorer in current directory", "file tree cwd", "browse working directory", "file explorer"]
+  tier: 3
+  popularity: 40
+
+- id: lv-prev-buffer
+  editor: vim
+  keys: "<S-h>"
+  mode: normal
+  scope: lazyvim
+  title: "Previous buffer"
+  intents: ["previous buffer", "previous tab", "switch to previous file", "go to left buffer"]
+  tier: 1
+  popularity: 80
+  lesson: 09-lazyvim
+
+- id: lv-next-buffer
+  editor: vim
+  keys: "<S-l>"
+  mode: normal
+  scope: lazyvim
+  title: "Next buffer"
+  intents: ["next buffer", "next tab", "switch to next file", "go to right buffer"]
+  tier: 1
+  popularity: 80
+  lesson: 09-lazyvim
+
+- id: lv-delete-buffer
+  editor: vim
+  keys: "<leader>bd"
+  mode: normal
+  scope: lazyvim
+  title: "Delete buffer"
+  intents: ["close buffer", "close file", "close tab", "delete buffer", "kill buffer"]
+  tier: 1
+  popularity: 75
+  lesson: 09-lazyvim
+
+- id: lv-bo
+  editor: vim
+  keys: "<leader>bo"
+  mode: normal
+  scope: lazyvim
+  title: "Delete other buffers"
+  intents: ["close other buffers", "close all other files", "keep only current buffer", "delete other buffers"]
+  tier: 2
+  popularity: 50
+
+- id: lv-bd-window
+  editor: vim
+  keys: "<leader>bD"
+  mode: normal
+  scope: lazyvim
+  title: "Delete buffer and window"
+  intents: ["close buffer and window", "close file and split", "delete buffer and window", "how to delete buffer and window"]
+  tier: 3
+  popularity: 35
+
+- id: lv-other-buffer
+  editor: vim
+  keys: "<leader>bb"
+  mode: normal
+  scope: lazyvim
+  title: "Switch to other buffer"
+  intents: ["alternate buffer", "switch to last file", "toggle previous buffer", "go back to other file"]
+  tier: 2
+  popularity: 60
+
+- id: lv-bp
+  editor: vim
+  keys: "<leader>bp"
+  mode: normal
+  scope: lazyvim
+  title: "Toggle pin buffer"
+  intents: ["pin buffer", "pin tab", "keep buffer", "toggle pin buffer"]
+  tier: 3
+  popularity: 30
+
+- id: lv-win-left
+  editor: vim
+  keys: "<C-h>"
+  mode: normal
+  scope: lazyvim
+  title: "Go to left window"
+  intents: ["move to left window", "focus left split", "switch pane left", "navigate windows"]
+  tier: 1
+  popularity: 80
+  lesson: 09-lazyvim
+
+- id: lv-win-down
+  editor: vim
+  keys: "<C-j>"
+  mode: normal
+  scope: lazyvim
+  title: "Go to lower window"
+  intents: ["move to window below", "focus lower split", "switch pane down", "go to lower window"]
+  tier: 2
+  popularity: 65
+
+- id: lv-win-up
+  editor: vim
+  keys: "<C-k>"
+  mode: normal
+  scope: lazyvim
+  title: "Go to upper window"
+  intents: ["move to window above", "focus upper split", "switch pane up", "go to upper window"]
+  tier: 2
+  popularity: 65
+
+- id: lv-win-right
+  editor: vim
+  keys: "<C-l>"
+  mode: normal
+  scope: lazyvim
+  title: "Go to right window"
+  intents: ["move to right window", "focus right split", "switch pane right", "go to right window"]
+  tier: 2
+  popularity: 70
+
+- id: lv-split-below
+  editor: vim
+  keys: "<leader>-"
+  mode: normal
+  scope: lazyvim
+  title: "Split window below"
+  intents: ["split horizontally", "split window below", "new horizontal pane", "open split"]
+  tier: 2
+  popularity: 65
+
+- id: lv-split-right
+  editor: vim
+  keys: "<leader>|"
+  mode: normal
+  scope: lazyvim
+  title: "Split window right"
+  intents: ["split vertically", "split window right", "new vertical pane", "side by side"]
+  tier: 2
+  popularity: 65
+
+- id: lv-wd
+  editor: vim
+  keys: "<leader>wd"
+  mode: normal
+  scope: lazyvim
+  title: "Delete window"
+  intents: ["close window", "close split", "close pane", "remove split"]
+  tier: 2
+  popularity: 60
+
+- id: lv-wm
+  editor: vim
+  keys: "<leader>wm"
+  mode: normal
+  scope: lazyvim
+  title: "Toggle zoom window"
+  intents: ["maximize window", "zoom split", "fullscreen pane", "toggle zoom"]
+  tier: 3
+  popularity: 45
+
+- id: lv-go-definition
+  editor: vim
+  keys: "gd"
+  mode: normal
+  scope: lazyvim
+  title: "Go to definition"
+  intents: ["go to definition", "jump to definition", "find where defined", "follow symbol", "open declaration of function"]
+  tier: 1
+  popularity: 95
+  lesson: 09-lazyvim
+
+- id: lv-references
+  editor: vim
+  keys: "gr"
+  mode: normal
+  scope: lazyvim
+  title: "References"
+  intents: ["find references", "show usages", "where is this used", "list references"]
+  tier: 2
+  popularity: 80
+
+- id: lv-go-implementation
+  editor: vim
+  keys: "gI"
+  mode: normal
+  scope: lazyvim
+  title: "Go to implementation"
+  intents: ["go to implementation", "find implementation", "jump to concrete method", "how to go to implementation"]
+  tier: 2
+  popularity: 60
+
+- id: lv-go-type-definition
+  editor: vim
+  keys: "gy"
+  mode: normal
+  scope: lazyvim
+  title: "Go to type definition"
+  intents: ["go to type definition", "jump to type", "show type declaration", "how to go to type definition"]
+  tier: 2
+  popularity: 55
+
+- id: lv-go-declaration
+  editor: vim
+  keys: "gD"
+  mode: normal
+  scope: lazyvim
+  title: "Go to declaration"
+  intents: ["go to declaration", "jump to declaration", "find header declaration", "how to go to declaration"]
+  tier: 3
+  popularity: 45
+
+- id: lv-hover
+  editor: vim
+  keys: "K"
+  mode: normal
+  scope: lazyvim
+  title: "Hover documentation"
+  intents: ["show documentation", "hover info", "show type info", "what is this", "peek docs"]
+  tier: 1
+  popularity: 85
+  lesson: 09-lazyvim
+
+- id: lv-signature-help
+  editor: vim
+  keys: "gK"
+  mode: normal
+  scope: lazyvim
+  title: "Signature help"
+  intents: ["signature help", "show function parameters", "show arguments", "how to signature help"]
+  tier: 3
+  popularity: 40
+
+- id: lv-code-action
+  editor: vim
+  keys: "<leader>ca"
+  mode: normal
+  scope: lazyvim
+  title: "Code action"
+  intents: ["code action", "quick fix", "fix error", "auto fix", "refactor menu", "show suggestions"]
+  tier: 1
+  popularity: 85
+  lesson: 09-lazyvim
+
+- id: lv-source-action
+  editor: vim
+  keys: "<leader>cA"
+  mode: normal
+  scope: lazyvim
+  title: "Source action"
+  intents: ["source action", "organize imports", "file level fix", "how to source action"]
+  tier: 3
+  popularity: 35
+
+- id: lv-rename
+  editor: vim
+  keys: "<leader>cr"
+  mode: normal
+  scope: lazyvim
+  title: "Rename symbol"
+  intents: ["rename symbol", "rename variable", "refactor rename", "rename function everywhere"]
+  tier: 2
+  popularity: 80
+
+- id: lv-rename-file
+  editor: vim
+  keys: "<leader>cR"
+  mode: normal
+  scope: lazyvim
+  title: "Rename file"
+  intents: ["rename file", "move file", "rename current file", "how to rename file"]
+  tier: 3
+  popularity: 45
+
+- id: lv-format
+  editor: vim
+  keys: "<leader>cf"
+  mode: normal
+  scope: lazyvim
+  title: "Format"
+  intents: ["format code", "format file", "prettify", "auto format", "beautify code"]
+  tier: 2
+  popularity: 75
+
+- id: lv-line-diagnostics
+  editor: vim
+  keys: "<leader>cd"
+  mode: normal
+  scope: lazyvim
+  title: "Line diagnostics"
+  intents: ["show error message", "line diagnostics", "explain error", "show warning details"]
+  tier: 2
+  popularity: 60
+
+- id: lv-next-diag
+  editor: vim
+  keys: "]d"
+  mode: normal
+  scope: lazyvim
+  title: "Next diagnostic"
+  intents: ["next error", "next diagnostic", "jump to next problem", "next warning"]
+  tier: 2
+  popularity: 65
+
+- id: lv-prev-diag
+  editor: vim
+  keys: "[d"
+  mode: normal
+  scope: lazyvim
+  title: "Previous diagnostic"
+  intents: ["previous error", "previous diagnostic", "jump to previous problem", "previous warning"]
+  tier: 2
+  popularity: 60
+
+- id: lv-next-error
+  editor: vim
+  keys: "]e"
+  mode: normal
+  scope: lazyvim
+  title: "Next error"
+  intents: ["next error only", "jump to next error", "skip warnings", "next error"]
+  tier: 3
+  popularity: 45
+
+- id: lv-cl
+  editor: vim
+  keys: "<leader>cl"
+  mode: normal
+  scope: lazyvim
+  title: "LSP info"
+  intents: ["lsp info", "language server status", "check lsp", "how to lsp info"]
+  tier: 3
+  popularity: 30
+
+- id: lv-cm
+  editor: vim
+  keys: "<leader>cm"
+  mode: normal
+  scope: lazyvim
+  title: "Mason"
+  intents: ["install language server", "mason", "manage lsp servers", "install formatter"]
+  tier: 3
+  popularity: 40
+
+- id: lv-lazygit
+  editor: vim
+  keys: "<leader>gg"
+  mode: normal
+  scope: lazyvim
+  title: "Lazygit (root dir)"
+  intents: ["open git", "git ui", "lazygit", "commit changes", "git status", "stage files"]
+  tier: 1
+  popularity: 85
+  lesson: 09-lazyvim
+
+- id: lv-git-blame
+  editor: vim
+  keys: "<leader>gb"
+  mode: normal
+  scope: lazyvim
+  title: "Git blame line"
+  intents: ["git blame", "who changed this line", "blame current line", "show commit for line"]
+  tier: 2
+  popularity: 55
+
+- id: lv-git-browse
+  editor: vim
+  keys: "<leader>gB"
+  mode: normal
+  scope: lazyvim
+  title: "Git browse"
+  intents: ["open in github", "browse repository", "open file on remote", "git browse"]
+  tier: 3
+  popularity: 40
+
+- id: lv-git-file-history
+  editor: vim
+  keys: "<leader>gf"
+  mode: normal
+  scope: lazyvim
+  title: "Git file history"
+  intents: ["file history", "git log for file", "see file changes over time", "git file history"]
+  tier: 3
+  popularity: 45
+
+- id: lv-git-log
+  editor: vim
+  keys: "<leader>gl"
+  mode: normal
+  scope: lazyvim
+  title: "Git log"
+  intents: ["git log", "commit history", "show commits", "how to git log"]
+  tier: 3
+  popularity: 40
+
+- id: lv-next-hunk
+  editor: vim
+  keys: "]h"
+  mode: normal
+  scope: lazyvim
+  title: "Next hunk"
+  intents: ["next change", "next git hunk", "jump to next diff", "next hunk"]
+  tier: 2
+  popularity: 50
+
+- id: lv-prev-hunk
+  editor: vim
+  keys: "[h"
+  mode: normal
+  scope: lazyvim
+  title: "Previous hunk"
+  intents: ["previous change", "previous git hunk", "jump to previous diff", "previous hunk"]
+  tier: 2
+  popularity: 45
+
+- id: lv-ghs
+  editor: vim
+  keys: "<leader>ghs"
+  mode: normal
+  scope: lazyvim
+  title: "Stage hunk"
+  intents: ["stage hunk", "stage change", "git add part of file", "how to stage hunk"]
+  tier: 3
+  popularity: 45
+
+- id: lv-ghr
+  editor: vim
+  keys: "<leader>ghr"
+  mode: normal
+  scope: lazyvim
+  title: "Reset hunk"
+  intents: ["reset hunk", "discard change", "undo git change", "revert hunk"]
+  tier: 3
+  popularity: 40
+
+- id: lv-xx
+  editor: vim
+  keys: "<leader>xx"
+  mode: normal
+  scope: lazyvim
+  title: "Diagnostics (Trouble)"
+  intents: ["show all errors", "problems panel", "diagnostics list", "list warnings", "error list"]
+  tier: 1
+  popularity: 70
+  lesson: 09-lazyvim
+
+- id: lv-buffer-diagnostics
+  editor: vim
+  keys: "<leader>xX"
+  mode: normal
+  scope: lazyvim
+  title: "Buffer diagnostics (Trouble)"
+  intents: ["errors in current file", "buffer diagnostics", "file problems", "how to buffer diagnostics"]
+  tier: 3
+  popularity: 40
+
+- id: lv-xq
+  editor: vim
+  keys: "<leader>xq"
+  mode: normal
+  scope: lazyvim
+  title: "Quickfix list (Trouble)"
+  intents: ["quickfix list", "open quickfix", "results list", "how to quickfix list"]
+  tier: 3
+  popularity: 40
+
+- id: lv-xt
+  editor: vim
+  keys: "<leader>xt"
+  mode: normal
+  scope: lazyvim
+  title: "Todo (Trouble)"
+  intents: ["list todos", "find todo comments", "show fixme", "todo"]
+  tier: 3
+  popularity: 40
+
+- id: lv-uf
+  editor: vim
+  keys: "<leader>uf"
+  mode: normal
+  scope: lazyvim
+  title: "Toggle auto format"
+  intents: ["toggle format on save", "disable autoformat", "enable autoformat", "toggle auto format"]
+  tier: 3
+  popularity: 45
+
+- id: lv-us
+  editor: vim
+  keys: "<leader>us"
+  mode: normal
+  scope: lazyvim
+  title: "Toggle spelling"
+  intents: ["toggle spell check", "spelling", "enable spellcheck", "toggle spelling"]
+  tier: 3
+  popularity: 40
+
+- id: lv-uw
+  editor: vim
+  keys: "<leader>uw"
+  mode: normal
+  scope: lazyvim
+  title: "Toggle word wrap"
+  intents: ["toggle wrap", "word wrap", "soft wrap", "wrap long lines"]
+  tier: 2
+  popularity: 50
+
+- id: lv-ul
+  editor: vim
+  keys: "<leader>ul"
+  mode: normal
+  scope: lazyvim
+  title: "Toggle line numbers"
+  intents: ["toggle line numbers", "hide line numbers", "show line numbers", "turn on or off line numbers"]
+  tier: 3
+  popularity: 40
+
+- id: lv-ud
+  editor: vim
+  keys: "<leader>ud"
+  mode: normal
+  scope: lazyvim
+  title: "Toggle diagnostics"
+  intents: ["hide errors", "toggle diagnostics", "disable warnings", "turn on or off diagnostics"]
+  tier: 3
+  popularity: 40
+
+- id: lv-uh
+  editor: vim
+  keys: "<leader>uh"
+  mode: normal
+  scope: lazyvim
+  title: "Toggle inlay hints"
+  intents: ["toggle inlay hints", "show type hints", "hide parameter hints", "turn on or off inlay hints"]
+  tier: 3
+  popularity: 40
+
+- id: lv-uz
+  editor: vim
+  keys: "<leader>uz"
+  mode: normal
+  scope: lazyvim
+  title: "Toggle zen mode"
+  intents: ["zen mode", "distraction free", "focus mode", "toggle zen mode"]
+  tier: 3
+  popularity: 40
+
+- id: lv-un
+  editor: vim
+  keys: "<leader>un"
+  mode: normal
+  scope: lazyvim
+  title: "Dismiss notifications"
+  intents: ["dismiss notifications", "clear popups", "hide messages", "how to dismiss notifications"]
+  tier: 3
+  popularity: 35
+
+- id: lv-terminal
+  editor: vim
+  keys: "<C-/>"
+  mode: normal
+  scope: lazyvim
+  title: "Toggle terminal"
+  intents: ["open terminal", "toggle terminal", "shell", "command line", "integrated terminal"]
+  tier: 1
+  popularity: 75
+  lesson: 09-lazyvim
+
+- id: lv-ft
+  editor: vim
+  keys: "<leader>ft"
+  mode: normal
+  scope: lazyvim
+  title: "Terminal (root dir)"
+  intents: ["open terminal in project root", "new terminal", "shell in root", "terminal"]
+  tier: 3
+  popularity: 40
+
+- id: lv-qq
+  editor: vim
+  keys: "<leader>qq"
+  mode: normal
+  scope: lazyvim
+  title: "Quit all"
+  intents: ["quit", "exit editor", "close everything", "quit all"]
+  tier: 1
+  popularity: 80
+  lesson: 09-lazyvim
+
+- id: lv-lazy
+  editor: vim
+  keys: "<leader>l"
+  mode: normal
+  scope: lazyvim
+  title: "Lazy plugin manager"
+  intents: ["plugin manager", "update plugins", "install plugins", "manage plugins"]
+  tier: 2
+  popularity: 55
+
+- id: lv-save
+  editor: vim
+  keys: "<C-s>"
+  mode: normal
+  scope: lazyvim
+  title: "Save file"
+  intents: ["save", "save file", "write file", "store changes"]
+  tier: 1
+  popularity: 90
+  lesson: 09-lazyvim
+
+- id: lv-comment
+  editor: vim
+  keys: "gcc"
+  mode: normal
+  scope: lazyvim
+  title: "Toggle comment line"
+  intents: ["comment line", "uncomment line", "toggle comment", "comment out code"]
+  tier: 1
+  popularity: 85
+  lesson: 09-lazyvim
+
+- id: lv-comment-visual
+  editor: vim
+  keys: "gc"
+  mode: visual
+  scope: lazyvim
+  title: "Toggle comment selection"
+  intents: ["comment selection", "comment block", "uncomment selection", "comment multiple lines"]
+  tier: 2
+  popularity: 65
+
+- id: lv-gco
+  editor: vim
+  keys: "gco"
+  mode: normal
+  scope: lazyvim
+  title: "Add comment below"
+  intents: ["add comment below", "insert comment line below", "new comment", "how to add comment below"]
+  tier: 3
+  popularity: 35
+
+- id: lv-flash
+  editor: vim
+  keys: "s"
+  mode: normal
+  scope: lazyvim
+  title: "Flash jump"
+  intents: ["jump anywhere", "quick jump", "leap to location", "jump to word on screen", "easymotion"]
+  tier: 1
+  popularity: 75
+  lesson: 09-lazyvim
+
+- id: lv-flash-ts
+  editor: vim
+  keys: "S"
+  mode: normal
+  scope: lazyvim
+  title: "Flash treesitter"
+  intents: ["select syntax node", "jump to code block", "treesitter select", "flash treesitter"]
+  tier: 3
+  popularity: 40
+
+- id: lv-which-key
+  editor: vim
+  keys: "<leader>?"
+  mode: normal
+  scope: lazyvim
+  title: "Buffer keymaps (which-key)"
+  intents: ["show keymaps", "which key", "available shortcuts", "keybinding help"]
+  tier: 2
+  popularity: 50
+
+- id: lv-move-down
+  editor: vim
+  keys: "<A-j>"
+  mode: normal
+  scope: lazyvim
+  title: "Move line down"
+  intents: ["move line down", "swap line with next", "shift line down", "drag line down"]
+  tier: 2
+  popularity: 65
+
+- id: lv-move-up
+  editor: vim
+  keys: "<A-k>"
+  mode: normal
+  scope: lazyvim
+  title: "Move line up"
+  intents: ["move line up", "swap line with previous", "shift line up", "drag line up"]
+  tier: 2
+  popularity: 65
+
+- id: lv-move-sel-down
+  editor: vim
+  keys: "<A-j>"
+  mode: visual
+  scope: lazyvim
+  title: "Move selection down"
+  intents: ["move lines down", "move selection down", "shift block down", "how to move selection down"]
+  tier: 3
+  popularity: 45
+
+- id: lv-clear-hl
+  editor: vim
+  keys: "<esc>"
+  mode: normal
+  scope: lazyvim
+  title: "Clear search highlight"
+  intents: ["clear highlight", "remove search highlight", "stop highlighting matches", "clear search highlight"]
+  tier: 2
+  popularity: 55
+
+- id: lv-notif-history
+  editor: vim
+  keys: "<leader>n"
+  mode: normal
+  scope: lazyvim
+  title: "Notification history"
+  intents: ["notification history", "show messages", "past notifications", "how to notification history"]
+  tier: 3
+  popularity: 35
+
+- id: lv-new-tab
+  editor: vim
+  keys: "<leader><tab><tab>"
+  mode: normal
+  scope: lazyvim
+  title: "New tab"
+  intents: ["new tab page", "open tab", "create tab", "new tab"]
+  tier: 3
+  popularity: 35
+
+- id: lv-close-tab
+  editor: vim
+  keys: "<leader><tab>d"
+  mode: normal
+  scope: lazyvim
+  title: "Close tab"
+  intents: ["close tab page", "delete tab", "remove tab", "close tab"]
+  tier: 3
+  popularity: 30

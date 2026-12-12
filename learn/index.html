@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Learn Vim · yankr</title>
+  <meta name="description" content="Learn the 20% of Vim that does 80% of the work." />
+  <script>try{var t=localStorage.getItem("yankr:theme");if(t){t=t=="dark"?"catppuccin-mocha":t=="light"?"catppuccin-latte":t;document.documentElement.dataset.theme=t}}catch(e){}</script>
+  <link rel="stylesheet" href="/src/themes.css" />
+  <link rel="stylesheet" href="/src/styles.css" />
+  <link rel="stylesheet" href="/src/manual.css" />
+</head>
+<body class="manual">
+  <div class="manual-layout">
+    <nav id="toc" class="toc" aria-label="Lessons"></nav>
+    <main id="manual" class="manual-card"></main>
+  </div>
+  <div id="help" class="help" role="dialog" aria-modal="true" aria-labelledby="help-h" hidden>
+    <div class="help-box" tabindex="-1">
+      <h2 id="help-h">Keys</h2>
+      <dl>
+        <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Scroll down / up</dd>
+        <dt><kbd>d</kbd> <kbd>u</kbd></dt><dd>Half page down / up</dd>
+        <dt><kbd>gg</kbd> <kbd>G</kbd></dt><dd>Top / bottom</dd>
+        <dt><kbd>n</kbd> <kbd>p</kbd></dt><dd>Next / previous lesson</dd>
+        <dt><kbd>0</kbd>–<kbd>9</kbd></dt><dd>Jump to lesson (0 = notation)</dd>
+        <dt><kbd>f</kbd></dt><dd>Filter the command reference</dd>
+        <dt><kbd>/</kbd></dt><dd>Back to search</dd>
+        <dt><kbd>⌘K</kbd> <kbd>:</kbd></dt><dd>Command palette (colorschemes, pages)</dd>
+        <dt><kbd>t</kbd></dt><dd>Pick a colorscheme</dd>
+        <dt><kbd>?</kbd></dt><dd>Toggle this help</dd>
+        <dt><kbd>Esc</kbd></dt><dd>Close help / leave filter</dd>
+      </dl>
+    </div>
+  </div>
+  <div id="statusline" class="statusline" role="status" aria-live="polite">
+    <span class="sl-mode">NORMAL</span><span class="sl-path">learn/</span><span class="sl-help">? help · ⌘K</span><span class="sl-pos"></span>
+    <span class="sl-bar"></span>
+  </div>
+  <script type="module" src="/src/manual.ts"></script>
+</body>
+</html>

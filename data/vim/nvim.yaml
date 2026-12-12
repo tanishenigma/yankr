@@ -1,0 +1,288 @@
+- id: lsp-rename
+  editor: vim
+  keys: "grn"
+  mode: normal
+  scope: nvim
+  title: "LSP rename symbol"
+  intents: ["rename symbol", "rename variable", "refactor rename", "f2", "rename everywhere"]
+  tier: 2
+  popularity: 70
+- id: lsp-code-action
+  editor: vim
+  keys: "gra"
+  mode: normal
+  scope: nvim
+  title: "LSP code action"
+  intents: ["code action", "quick fix", "fix problem", "lightbulb", "ctrl dot"]
+  tier: 2
+  popularity: 65
+- id: lsp-references
+  editor: vim
+  keys: "grr"
+  mode: normal
+  scope: nvim
+  title: "LSP find references"
+  intents: ["find references", "find usages", "who calls this", "show references", "shift f12"]
+  tier: 2
+  popularity: 65
+- id: lsp-implementation
+  editor: vim
+  keys: "gri"
+  mode: normal
+  scope: nvim
+  title: "LSP go to implementation"
+  intents: ["go to implementation", "find implementations", "jump to implementation", "concrete implementation"]
+  tier: 3
+  popularity: 45
+- id: lsp-type-definition
+  editor: vim
+  keys: "grt"
+  mode: normal
+  scope: nvim
+  title: "LSP go to type definition (0.12+)"
+  intents: ["go to type definition", "jump to type", "show type declaration", "type source"]
+  tier: 3
+  popularity: 35
+- id: lsp-document-symbol
+  editor: vim
+  keys: "gO"
+  mode: normal
+  scope: nvim
+  title: "LSP document symbols"
+  intents: ["document symbols", "outline", "list functions in file", "symbol list"]
+  tier: 3
+  popularity: 40
+- id: lsp-hover
+  editor: vim
+  keys: "K"
+  mode: normal
+  scope: nvim
+  title: "Hover documentation"
+  intents: ["hover", "show documentation", "show type info", "peek docs", "tooltip"]
+  tier: 2
+  popularity: 70
+- id: lsp-signature-help
+  editor: vim
+  keys: "<C-s>"
+  mode: insert
+  scope: nvim
+  title: "LSP signature help"
+  intents: ["signature help", "parameter hints", "function arguments info", "show parameters"]
+  tier: 3
+  popularity: 40
+- id: lsp-definition
+  editor: vim
+  keys: "<C-]>"
+  mode: normal
+  scope: nvim
+  title: "Go to definition (LSP tagfunc)"
+  intents: ["go to definition", "jump to definition", "f12", "find declaration", "open definition"]
+  tier: 2
+  popularity: 65
+- id: diag-next
+  editor: vim
+  keys: "]d"
+  mode: normal
+  scope: nvim
+  title: "Next diagnostic"
+  intents: ["next error", "next diagnostic", "next warning", "next problem", "f8"]
+  tier: 2
+  popularity: 65
+- id: diag-prev
+  editor: vim
+  keys: "[d"
+  mode: normal
+  scope: nvim
+  title: "Previous diagnostic"
+  intents: ["previous error", "previous diagnostic", "previous warning", "previous problem", "shift f8"]
+  tier: 2
+  popularity: 60
+- id: diag-first
+  editor: vim
+  keys: "[D"
+  mode: normal
+  scope: nvim
+  title: "First diagnostic in buffer"
+  intents: ["first error", "first diagnostic", "first problem", "top error"]
+  tier: 3
+  popularity: 30
+- id: diag-last
+  editor: vim
+  keys: "]D"
+  mode: normal
+  scope: nvim
+  title: "Last diagnostic in buffer"
+  intents: ["last error", "last diagnostic", "last problem", "bottom error"]
+  tier: 3
+  popularity: 30
+- id: diag-float
+  editor: vim
+  keys: "<C-w>d"
+  mode: normal
+  scope: nvim
+  title: "Show diagnostic under cursor"
+  intents: ["show error message", "diagnostic popup", "explain error", "line diagnostics"]
+  tier: 2
+  popularity: 50
+- id: comment-line
+  editor: vim
+  keys: "gcc"
+  mode: normal
+  scope: nvim
+  title: "Toggle comment on line"
+  intents: ["comment line", "uncomment line", "toggle comment", "ctrl slash", "comment out"]
+  tier: 2
+  popularity: 80
+- id: comment-op
+  editor: vim
+  keys: "gc{motion}"
+  mode: normal
+  scope: nvim
+  title: "Comment operator"
+  intents: ["comment block", "comment selection", "comment out lines", "toggle comments", "uncomment block"]
+  tier: 2
+  popularity: 70
+- id: comment-visual
+  editor: vim
+  keys: "gc"
+  mode: visual
+  scope: nvim
+  title: "Toggle comment on selection"
+  intents: ["comment selection", "comment out selected", "uncomment selection", "toggle comment block"]
+  tier: 2
+  popularity: 65
+- id: checkhealth
+  editor: vim
+  keys: ":checkhealth"
+  mode: command
+  scope: nvim
+  title: "Run health checks"
+  intents: ["health check", "diagnose setup", "check configuration", "debug install", "troubleshoot"]
+  tier: 2
+  popularity: 55
+- id: terminal-open
+  editor: vim
+  keys: ":terminal"
+  mode: command
+  scope: nvim
+  title: "Open terminal"
+  intents: ["open terminal", "shell inside editor", "integrated terminal", "ctrl backtick"]
+  tier: 2
+  popularity: 60
+- id: terminal-normal
+  editor: vim
+  keys: "<C-\\><C-n>"
+  mode: insert
+  scope: nvim
+  title: "Leave terminal mode"
+  intents: ["exit terminal mode", "escape terminal", "leave terminal", "scroll terminal output"]
+  tier: 2
+  popularity: 55
+- id: lua-cmd
+  editor: vim
+  keys: ":lua {code}"
+  mode: command
+  scope: nvim
+  title: "Run Lua code"
+  intents: ["run lua", "execute lua", "lua command", "evaluate script"]
+  tier: 3
+  popularity: 40
+- id: inspect
+  editor: vim
+  keys: ":Inspect"
+  mode: command
+  scope: nvim
+  title: "Inspect highlight under cursor"
+  intents: ["inspect highlight", "show syntax group", "treesitter highlight info", "what color is this"]
+  tier: 3
+  popularity: 25
+- id: inspect-tree
+  editor: vim
+  keys: ":InspectTree"
+  mode: command
+  scope: nvim
+  title: "Show Treesitter syntax tree"
+  intents: ["syntax tree", "treesitter tree", "show ast", "parse tree"]
+  tier: 3
+  popularity: 25
+- id: lsp-info
+  editor: vim
+  keys: ":checkhealth vim.lsp"
+  mode: command
+  scope: nvim
+  title: "LSP status"
+  intents: ["lsp status", "language server info", "lsp info", "which server is attached"]
+  tier: 3
+  popularity: 35
+- id: yank-to-end-y
+  editor: vim
+  keys: "Y"
+  mode: normal
+  scope: nvim
+  title: "Yank to end of line (nvim default)"
+  intents: ["copy to end of line", "copy rest of line", "yank rest", "copy remainder"]
+  tier: 3
+  popularity: 45
+- id: visual-search-star
+  editor: vim
+  keys: "*"
+  mode: visual
+  scope: nvim
+  title: "Search for selected text"
+  intents: ["search selection", "find selected text", "search highlighted", "find occurrences of selection"]
+  tier: 3
+  popularity: 40
+- id: undo-insert-breakpoint
+  editor: vim
+  keys: "<C-w>"
+  mode: insert
+  scope: nvim
+  title: "Delete word (with undo point in nvim)"
+  intents: ["delete previous word", "ctrl backspace", "remove last word typed", "undoable word delete"]
+  tier: 3
+  popularity: 20
+- id: repeat-macro-visual
+  editor: vim
+  keys: "@{reg}"
+  mode: visual
+  scope: nvim
+  title: "Run macro on each selected line"
+  intents: ["macro on selection", "run macro on lines", "apply macro to range", "batch macro"]
+  tier: 3
+  popularity: 35
+- id: quickfix-next-bracket
+  editor: vim
+  keys: "]q"
+  mode: normal
+  scope: nvim
+  title: "Next quickfix item (0.11)"
+  intents: ["next quickfix", "next result", "next error in list", "next search hit"]
+  tier: 3
+  popularity: 40
+- id: quickfix-prev-bracket
+  editor: vim
+  keys: "[q"
+  mode: normal
+  scope: nvim
+  title: "Previous quickfix item (0.11)"
+  intents: ["previous quickfix", "previous result", "previous error in list", "previous search hit"]
+  tier: 3
+  popularity: 35
+- id: buffer-next-bracket
+  editor: vim
+  keys: "]b"
+  mode: normal
+  scope: nvim
+  title: "Next buffer (0.11)"
+  intents: ["next buffer", "next file", "switch file", "cycle buffers"]
+  tier: 3
+  popularity: 40
+- id: buffer-prev-bracket
+  editor: vim
+  keys: "[b"
+  mode: normal
+  scope: nvim
+  title: "Previous buffer (0.11)"
+  intents: ["previous buffer", "previous file", "switch file back", "cycle buffers back"]
+  tier: 3
+  popularity: 35

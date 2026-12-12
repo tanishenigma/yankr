@@ -1,0 +1,2218 @@
+- id: insert-before
+  editor: vim
+  keys: "i"
+  mode: normal
+  scope: vim
+  title: "Insert before cursor"
+  intents: ["insert text", "start typing", "enter insert mode", "type text", "write text", "edit mode"]
+  tier: 1
+  popularity: 100
+  lesson: 01-modes
+- id: append-after
+  editor: vim
+  keys: "a"
+  mode: normal
+  scope: vim
+  title: "Append after cursor"
+  intents: ["append text", "insert after cursor", "type after cursor", "add text after"]
+  tier: 1
+  popularity: 85
+  lesson: 01-modes
+- id: insert-line-start
+  editor: vim
+  keys: "I"
+  mode: normal
+  scope: vim
+  title: "Insert at line start"
+  intents: ["insert at beginning of line", "type at line start", "prepend to line", "insert at first character"]
+  tier: 2
+  popularity: 70
+- id: append-line-end
+  editor: vim
+  keys: "A"
+  mode: normal
+  scope: vim
+  title: "Append at line end"
+  intents: ["append to end of line", "type at end of line", "add text at line end", "insert at line end"]
+  tier: 1
+  popularity: 88
+  lesson: 01-modes
+- id: open-line-below
+  editor: vim
+  keys: "o"
+  mode: normal
+  scope: vim
+  title: "Open new line below"
+  intents: ["new line below", "insert line below", "add line after", "open line under"]
+  tier: 1
+  popularity: 90
+  lesson: 01-modes
+- id: open-line-above
+  editor: vim
+  keys: "O"
+  mode: normal
+  scope: vim
+  title: "Open new line above"
+  intents: ["new line above", "insert line above", "add line before", "open line over"]
+  tier: 2
+  popularity: 75
+- id: insert-last-position
+  editor: vim
+  keys: "gi"
+  mode: normal
+  scope: vim
+  title: "Insert where you last stopped"
+  intents: ["resume insert", "insert at last edit", "continue typing where i left", "go back to last insert"]
+  tier: 3
+  popularity: 30
+- id: escape-normal
+  editor: vim
+  keys: "<Esc>"
+  mode: insert
+  scope: vim
+  title: "Return to normal mode"
+  intents: ["exit insert mode", "escape", "leave insert mode", "go to normal mode", "stop typing", "cancel"]
+  tier: 1
+  popularity: 100
+  lesson: 01-modes
+- id: ctrl-bracket-escape
+  editor: vim
+  keys: "<C-[>"
+  mode: insert
+  scope: vim
+  title: "Escape alternative"
+  intents: ["escape without esc key", "exit insert mode", "leave insert mode", "alternative escape"]
+  tier: 3
+  popularity: 25
+- id: ctrl-c-escape
+  editor: vim
+  keys: "<C-c>"
+  mode: insert
+  scope: vim
+  title: "Quit insert mode (no abbreviations or InsertLeave)"
+  intents: ["exit insert mode quickly", "cancel insert", "leave insert mode", "abort typing"]
+  tier: 3
+  popularity: 35
+- id: insert-one-normal
+  editor: vim
+  keys: "<C-o>"
+  mode: insert
+  scope: vim
+  title: "Run one normal command from insert"
+  intents: ["run one command in insert mode", "temporary normal mode", "single normal command", "execute command while typing"]
+  tier: 3
+  popularity: 30
+- id: replace-mode
+  editor: vim
+  keys: "R"
+  mode: normal
+  scope: vim
+  title: "Enter replace mode"
+  intents: ["overwrite text", "replace mode", "overtype", "type over existing text"]
+  tier: 2
+  popularity: 45
+- id: save
+  editor: vim
+  keys: ":w"
+  mode: command
+  scope: vim
+  title: "Save file"
+  intents: ["save", "save file", "write file", "store changes", "ctrl s"]
+  tier: 1
+  popularity: 100
+  lesson: 01-modes
+- id: save-as
+  editor: vim
+  keys: ":w {file}"
+  mode: command
+  scope: vim
+  title: "Save as new file"
+  intents: ["save as", "write to another file", "save copy", "export file"]
+  tier: 2
+  popularity: 45
+- id: save-all
+  editor: vim
+  keys: ":wa"
+  mode: command
+  scope: vim
+  title: "Save all buffers"
+  intents: ["save all", "write all files", "save everything", "save all open files"]
+  tier: 2
+  popularity: 50
+- id: quit
+  editor: vim
+  keys: ":q"
+  mode: command
+  scope: vim
+  title: "Quit window"
+  intents: ["quit", "exit", "close", "close editor", "leave vim"]
+  tier: 1
+  popularity: 100
+  lesson: 01-modes
+- id: force-quit
+  editor: vim
+  keys: ":q!"
+  mode: command
+  scope: vim
+  title: "Quit without saving"
+  intents: ["quit without saving", "discard changes and exit", "force quit", "abandon changes", "exit no save"]
+  tier: 1
+  popularity: 95
+  lesson: 01-modes
+- id: save-quit
+  editor: vim
+  keys: ":wq"
+  mode: command
+  scope: vim
+  title: "Save and quit"
+  intents: ["save and quit", "write and exit", "save and close", "finish editing"]
+  tier: 1
+  popularity: 98
+  lesson: 01-modes
+- id: save-quit-x
+  editor: vim
+  keys: ":x"
+  mode: command
+  scope: vim
+  title: "Save if changed and quit"
+  intents: ["save and quit", "exit saving changes", "write if modified and exit", "close and save"]
+  tier: 2
+  popularity: 60
+- id: save-quit-zz
+  editor: vim
+  keys: "ZZ"
+  mode: normal
+  scope: vim
+  title: "Save if changed and quit"
+  intents: ["save and quit", "exit saving", "quick save exit", "write and close"]
+  tier: 2
+  popularity: 60
+- id: quit-nosave-zq
+  editor: vim
+  keys: "ZQ"
+  mode: normal
+  scope: vim
+  title: "Quit without saving"
+  intents: ["quit without saving", "discard and exit", "force close", "abandon file"]
+  tier: 3
+  popularity: 35
+- id: quit-all
+  editor: vim
+  keys: ":qa"
+  mode: command
+  scope: vim
+  title: "Quit all windows"
+  intents: ["quit all", "exit everything", "close all windows", "quit vim completely"]
+  tier: 2
+  popularity: 55
+- id: force-quit-all
+  editor: vim
+  keys: ":qa!"
+  mode: command
+  scope: vim
+  title: "Quit all without saving"
+  intents: ["force quit all", "exit discarding everything", "abandon all changes", "quit everything no save"]
+  tier: 2
+  popularity: 55
+- id: save-quit-all
+  editor: vim
+  keys: ":wqa"
+  mode: command
+  scope: vim
+  title: "Save all and quit"
+  intents: ["save all and quit", "write all and exit", "save everything and close", "finish all"]
+  tier: 2
+  popularity: 45
+- id: reload-file
+  editor: vim
+  keys: ":e!"
+  mode: command
+  scope: vim
+  title: "Reload file, discard changes"
+  intents: ["reload file", "revert file", "discard all changes", "reset to saved version", "refresh from disk"]
+  tier: 2
+  popularity: 50
+- id: left
+  editor: vim
+  keys: "h"
+  mode: normal
+  scope: vim
+  title: "Move left"
+  intents: ["move left", "cursor left", "go left", "previous character"]
+  tier: 1
+  popularity: 95
+  lesson: 02-motion
+- id: down
+  editor: vim
+  keys: "j"
+  mode: normal
+  scope: vim
+  title: "Move down"
+  intents: ["move down", "cursor down", "next line", "go down"]
+  tier: 1
+  popularity: 100
+  lesson: 02-motion
+- id: up
+  editor: vim
+  keys: "k"
+  mode: normal
+  scope: vim
+  title: "Move up"
+  intents: ["move up", "cursor up", "previous line", "go up"]
+  tier: 1
+  popularity: 100
+  lesson: 02-motion
+- id: right
+  editor: vim
+  keys: "l"
+  mode: normal
+  scope: vim
+  title: "Move right"
+  intents: ["move right", "cursor right", "go right", "next character"]
+  tier: 1
+  popularity: 95
+  lesson: 02-motion
+- id: word-forward
+  editor: vim
+  keys: "w"
+  mode: normal
+  scope: vim
+  title: "Next word start"
+  intents: ["next word", "jump word forward", "move one word right", "skip word", "ctrl right"]
+  tier: 1
+  popularity: 98
+  lesson: 02-motion
+- id: word-back
+  editor: vim
+  keys: "b"
+  mode: normal
+  scope: vim
+  title: "Previous word start"
+  intents: ["previous word", "jump word back", "move one word left", "back a word", "ctrl left"]
+  tier: 1
+  popularity: 95
+  lesson: 02-motion
+- id: word-end
+  editor: vim
+  keys: "e"
+  mode: normal
+  scope: vim
+  title: "End of word"
+  intents: ["end of word", "jump to word end", "move to last letter of word", "word end"]
+  tier: 1
+  popularity: 85
+  lesson: 02-motion
+- id: big-word-forward
+  editor: vim
+  keys: "W"
+  mode: normal
+  scope: vim
+  title: "Next WORD (whitespace-delimited)"
+  intents: ["next big word", "skip punctuation", "jump past symbols", "next whitespace separated word"]
+  tier: 2
+  popularity: 55
+- id: big-word-back
+  editor: vim
+  keys: "B"
+  mode: normal
+  scope: vim
+  title: "Previous WORD (whitespace-delimited)"
+  intents: ["previous big word", "back past punctuation", "jump back past symbols", "previous whitespace separated word"]
+  tier: 2
+  popularity: 50
+- id: big-word-end
+  editor: vim
+  keys: "E"
+  mode: normal
+  scope: vim
+  title: "End of WORD"
+  intents: ["end of big word", "end ignoring punctuation", "jump to end of token", "whitespace word end"]
+  tier: 3
+  popularity: 35
+- id: word-end-back
+  editor: vim
+  keys: "ge"
+  mode: normal
+  scope: vim
+  title: "End of previous word"
+  intents: ["end of previous word", "back to word end", "previous word end", "backward word end"]
+  tier: 3
+  popularity: 35
+- id: line-start
+  editor: vim
+  keys: "0"
+  mode: normal
+  scope: vim
+  title: "Start of line"
+  intents: ["start of line", "beginning of line", "home", "first column", "line begin"]
+  tier: 1
+  popularity: 90
+  lesson: 02-motion
+- id: line-first-char
+  editor: vim
+  keys: "^"
+  mode: normal
+  scope: vim
+  title: "First non-blank character"
+  intents: ["first character of line", "first non blank", "line start ignoring indent", "smart home"]
+  tier: 2
+  popularity: 75
+- id: line-end
+  editor: vim
+  keys: "$"
+  mode: normal
+  scope: vim
+  title: "End of line"
+  intents: ["end of line", "line end", "end key", "last character"]
+  tier: 1
+  popularity: 95
+  lesson: 02-motion
+- id: file-top
+  editor: vim
+  keys: "gg"
+  mode: normal
+  scope: vim
+  title: "Go to first line"
+  intents: ["top of file", "beginning of file", "go to start", "first line", "ctrl home"]
+  tier: 1
+  popularity: 95
+  lesson: 02-motion
+- id: file-bottom
+  editor: vim
+  keys: "G"
+  mode: normal
+  scope: vim
+  title: "Go to last line"
+  intents: ["bottom of file", "end of file", "last line", "go to end", "ctrl end"]
+  tier: 1
+  popularity: 95
+  lesson: 02-motion
+- id: goto-line
+  editor: vim
+  keys: "{n}G"
+  mode: normal
+  scope: vim
+  title: "Go to line number"
+  intents: ["go to line", "jump to line number", "line number", "goto line", "ctrl g"]
+  tier: 2
+  popularity: 75
+- id: goto-line-cmd
+  editor: vim
+  keys: ":{n}"
+  mode: command
+  scope: vim
+  title: "Go to line number (command)"
+  intents: ["go to line", "jump to line", "line number", "goto line"]
+  tier: 2
+  popularity: 70
+- id: paragraph-forward
+  editor: vim
+  keys: "}"
+  mode: normal
+  scope: vim
+  title: "Next paragraph"
+  intents: ["next paragraph", "next blank line", "jump block down", "skip paragraph"]
+  tier: 2
+  popularity: 70
+- id: paragraph-back
+  editor: vim
+  keys: "{"
+  mode: normal
+  scope: vim
+  title: "Previous paragraph"
+  intents: ["previous paragraph", "previous blank line", "jump block up", "back a paragraph"]
+  tier: 2
+  popularity: 70
+- id: match-pair
+  editor: vim
+  keys: "%"
+  mode: normal
+  scope: vim
+  title: "Jump to matching bracket"
+  intents: ["matching bracket", "jump to matching paren", "go to closing brace", "find pair", "bracket match"]
+  tier: 2
+  popularity: 75
+- id: find-char
+  editor: vim
+  keys: "f{char}"
+  mode: normal
+  scope: vim
+  title: "Find character forward on line"
+  intents: ["find character", "jump to letter", "go to char on line", "find next char"]
+  tier: 1
+  popularity: 85
+  lesson: 02-motion
+- id: find-char-back
+  editor: vim
+  keys: "F{char}"
+  mode: normal
+  scope: vim
+  title: "Find character backward on line"
+  intents: ["find character backward", "jump back to letter", "previous char on line", "reverse find char"]
+  tier: 2
+  popularity: 60
+- id: till-char
+  editor: vim
+  keys: "t{char}"
+  mode: normal
+  scope: vim
+  title: "Move till before character"
+  intents: ["till character", "move up to char", "jump before letter", "stop before char"]
+  tier: 2
+  popularity: 65
+- id: till-char-back
+  editor: vim
+  keys: "T{char}"
+  mode: normal
+  scope: vim
+  title: "Move back till after character"
+  intents: ["till character backward", "back up to char", "jump after letter backward", "reverse till"]
+  tier: 3
+  popularity: 40
+- id: repeat-find
+  editor: vim
+  keys: ";"
+  mode: normal
+  scope: vim
+  title: "Repeat last f/t/F/T"
+  intents: ["repeat find", "next match on line", "find again", "repeat character search"]
+  tier: 2
+  popularity: 60
+- id: repeat-find-reverse
+  editor: vim
+  keys: ","
+  mode: normal
+  scope: vim
+  title: "Repeat last f/t reversed"
+  intents: ["repeat find backwards", "previous match on line", "reverse find again", "go back character search"]
+  tier: 3
+  popularity: 40
+- id: screen-top
+  editor: vim
+  keys: "H"
+  mode: normal
+  scope: vim
+  title: "Top of screen"
+  intents: ["top of screen", "first visible line", "cursor to top", "high"]
+  tier: 2
+  popularity: 45
+- id: screen-middle
+  editor: vim
+  keys: "M"
+  mode: normal
+  scope: vim
+  title: "Middle of screen"
+  intents: ["middle of screen", "center visible line", "cursor to middle", "mid screen"]
+  tier: 3
+  popularity: 35
+- id: screen-bottom
+  editor: vim
+  keys: "L"
+  mode: normal
+  scope: vim
+  title: "Bottom of screen"
+  intents: ["bottom of screen", "last visible line", "cursor to bottom", "low"]
+  tier: 2
+  popularity: 40
+- id: half-page-down
+  editor: vim
+  keys: "<C-d>"
+  mode: normal
+  scope: vim
+  title: "Scroll half page down"
+  intents: ["scroll down", "half page down", "page down", "move down fast"]
+  tier: 1
+  popularity: 85
+  lesson: 02-motion
+- id: half-page-up
+  editor: vim
+  keys: "<C-u>"
+  mode: normal
+  scope: vim
+  title: "Scroll half page up"
+  intents: ["scroll up", "half page up", "page up", "move up fast"]
+  tier: 1
+  popularity: 85
+  lesson: 02-motion
+- id: page-down
+  editor: vim
+  keys: "<C-f>"
+  mode: normal
+  scope: vim
+  title: "Scroll full page down"
+  intents: ["page down", "scroll page forward", "next page", "full screen down"]
+  tier: 2
+  popularity: 60
+- id: page-up
+  editor: vim
+  keys: "<C-b>"
+  mode: normal
+  scope: vim
+  title: "Scroll full page up"
+  intents: ["page up", "scroll page back", "previous page", "full screen up"]
+  tier: 2
+  popularity: 55
+- id: scroll-line-down
+  editor: vim
+  keys: "<C-e>"
+  mode: normal
+  scope: vim
+  title: "Scroll one line down"
+  intents: ["scroll one line down", "nudge view down", "scroll without moving cursor", "move screen down"]
+  tier: 3
+  popularity: 40
+- id: scroll-line-up
+  editor: vim
+  keys: "<C-y>"
+  mode: normal
+  scope: vim
+  title: "Scroll one line up"
+  intents: ["scroll one line up", "nudge view up", "scroll screen without cursor", "move screen up"]
+  tier: 3
+  popularity: 40
+- id: center-screen
+  editor: vim
+  keys: "zz"
+  mode: normal
+  scope: vim
+  title: "Center cursor line on screen"
+  intents: ["center screen", "center line", "scroll cursor to middle", "recenter view"]
+  tier: 2
+  popularity: 70
+- id: cursor-top-screen
+  editor: vim
+  keys: "zt"
+  mode: normal
+  scope: vim
+  title: "Scroll cursor line to top"
+  intents: ["scroll line to top", "move view so line at top", "top align", "cursor line top"]
+  tier: 3
+  popularity: 40
+- id: cursor-bottom-screen
+  editor: vim
+  keys: "zb"
+  mode: normal
+  scope: vim
+  title: "Scroll cursor line to bottom"
+  intents: ["scroll line to bottom", "move view so line at bottom", "bottom align", "cursor line bottom"]
+  tier: 3
+  popularity: 30
+- id: display-line-down
+  editor: vim
+  keys: "gj"
+  mode: normal
+  scope: vim
+  title: "Down one display line"
+  intents: ["move down wrapped line", "visual line down", "down in wrapped text", "screen line down"]
+  tier: 3
+  popularity: 35
+- id: display-line-up
+  editor: vim
+  keys: "gk"
+  mode: normal
+  scope: vim
+  title: "Up one display line"
+  intents: ["move up wrapped line", "visual line up", "up in wrapped text", "screen line up"]
+  tier: 3
+  popularity: 35
+- id: op-delete
+  editor: vim
+  keys: "d{motion}"
+  mode: normal
+  scope: vim
+  title: "Delete operator"
+  intents: ["delete", "remove", "cut", "erase text", "delete with motion"]
+  tier: 1
+  popularity: 95
+  lesson: 03-operators
+- id: op-change
+  editor: vim
+  keys: "c{motion}"
+  mode: normal
+  scope: vim
+  title: "Change operator"
+  intents: ["change", "replace text", "rewrite", "delete and type", "overwrite with motion"]
+  tier: 1
+  popularity: 90
+  lesson: 03-operators
+- id: op-yank
+  editor: vim
+  keys: "y{motion}"
+  mode: normal
+  scope: vim
+  title: "Yank (copy) operator"
+  intents: ["copy", "yank", "copy text", "ctrl c", "duplicate text"]
+  tier: 1
+  popularity: 92
+  lesson: 03-operators
+- id: op-indent
+  editor: vim
+  keys: ">{motion}"
+  mode: normal
+  scope: vim
+  title: "Indent operator"
+  intents: ["indent", "shift right", "add indentation", "tab in"]
+  tier: 2
+  popularity: 60
+- id: op-dedent
+  editor: vim
+  keys: "<{motion}"
+  mode: normal
+  scope: vim
+  title: "Unindent operator"
+  intents: ["unindent", "dedent", "shift left", "remove indentation", "outdent"]
+  tier: 2
+  popularity: 55
+- id: op-reindent
+  editor: vim
+  keys: "={motion}"
+  mode: normal
+  scope: vim
+  title: "Auto-indent operator"
+  intents: ["auto indent", "fix indentation", "reformat indent", "align code"]
+  tier: 2
+  popularity: 55
+- id: op-upper
+  editor: vim
+  keys: "gU{motion}"
+  mode: normal
+  scope: vim
+  title: "Uppercase operator"
+  intents: ["uppercase", "make uppercase", "capitalize all", "to upper case", "caps"]
+  tier: 2
+  popularity: 50
+- id: op-lower
+  editor: vim
+  keys: "gu{motion}"
+  mode: normal
+  scope: vim
+  title: "Lowercase operator"
+  intents: ["lowercase", "make lowercase", "to lower case", "decapitalize"]
+  tier: 2
+  popularity: 50
+- id: toggle-case
+  editor: vim
+  keys: "~"
+  mode: normal
+  scope: vim
+  title: "Toggle case of character"
+  intents: ["toggle case", "swap case", "flip case", "switch upper lower"]
+  tier: 2
+  popularity: 55
+- id: op-toggle-case
+  editor: vim
+  keys: "g~{motion}"
+  mode: normal
+  scope: vim
+  title: "Toggle case operator"
+  intents: ["toggle case of word", "swap case of text", "invert case", "switch case range"]
+  tier: 3
+  popularity: 30
+- id: op-format
+  editor: vim
+  keys: "gq{motion}"
+  mode: normal
+  scope: vim
+  title: "Format / wrap text"
+  intents: ["wrap text", "format paragraph", "reflow text", "hard wrap", "rewrap lines"]
+  tier: 3
+  popularity: 35
+- id: delete-line
+  editor: vim
+  keys: "dd"
+  mode: normal
+  scope: vim
+  title: "Delete line"
+  intents: ["delete line", "remove line", "cut line", "erase whole line", "kill line"]
+  tier: 1
+  popularity: 98
+  lesson: 03-operators
+- id: change-line
+  editor: vim
+  keys: "cc"
+  mode: normal
+  scope: vim
+  title: "Change whole line"
+  intents: ["change line", "replace line", "rewrite line", "clear line and type"]
+  tier: 2
+  popularity: 70
+- id: yank-line
+  editor: vim
+  keys: "yy"
+  mode: normal
+  scope: vim
+  title: "Yank (copy) line"
+  intents: ["copy line", "yank line", "duplicate line", "copy whole line"]
+  tier: 1
+  popularity: 95
+  lesson: 03-operators
+- id: substitute-line
+  editor: vim
+  keys: "S"
+  mode: normal
+  scope: vim
+  title: "Substitute whole line"
+  intents: ["replace whole line", "clear line and insert", "rewrite line", "substitute line"]
+  tier: 3
+  popularity: 40
+- id: substitute-char
+  editor: vim
+  keys: "s"
+  mode: normal
+  scope: vim
+  title: "Substitute character"
+  intents: ["replace character and type", "delete char and insert", "substitute letter", "change one char"]
+  tier: 2
+  popularity: 50
+- id: change-to-end
+  editor: vim
+  keys: "C"
+  mode: normal
+  scope: vim
+  title: "Change to end of line"
+  intents: ["change rest of line", "replace to end of line", "rewrite line end", "delete to end and type"]
+  tier: 2
+  popularity: 65
+- id: delete-to-end
+  editor: vim
+  keys: "D"
+  mode: normal
+  scope: vim
+  title: "Delete to end of line"
+  intents: ["delete to end of line", "remove rest of line", "truncate line", "kill to end"]
+  tier: 2
+  popularity: 70
+- id: yank-to-end
+  editor: vim
+  keys: "y$"
+  mode: normal
+  scope: vim
+  title: "Yank to end of line"
+  intents: ["copy to end of line", "copy rest of line", "yank line end", "copy remainder"]
+  tier: 3
+  popularity: 40
+- id: delete-char
+  editor: vim
+  keys: "x"
+  mode: normal
+  scope: vim
+  title: "Delete character under cursor"
+  intents: ["delete character", "remove letter", "delete key", "erase char"]
+  tier: 1
+  popularity: 90
+  lesson: 03-operators
+- id: delete-char-before
+  editor: vim
+  keys: "X"
+  mode: normal
+  scope: vim
+  title: "Delete character before cursor"
+  intents: ["backspace", "delete previous character", "remove char before cursor", "erase left"]
+  tier: 2
+  popularity: 45
+- id: replace-char
+  editor: vim
+  keys: "r{char}"
+  mode: normal
+  scope: vim
+  title: "Replace one character"
+  intents: ["replace character", "change one letter", "overwrite char", "swap letter"]
+  tier: 2
+  popularity: 70
+- id: join-lines
+  editor: vim
+  keys: "J"
+  mode: normal
+  scope: vim
+  title: "Join line below"
+  intents: ["join lines", "merge lines", "combine lines", "remove line break", "concatenate lines"]
+  tier: 2
+  popularity: 65
+- id: join-lines-nospace
+  editor: vim
+  keys: "gJ"
+  mode: normal
+  scope: vim
+  title: "Join lines without spaces"
+  intents: ["join without space", "merge lines no space", "glue lines", "join raw"]
+  tier: 3
+  popularity: 25
+- id: paste-after
+  editor: vim
+  keys: "p"
+  mode: normal
+  scope: vim
+  title: "Paste after cursor"
+  intents: ["paste", "put", "paste after", "ctrl v", "insert clipboard"]
+  tier: 1
+  popularity: 98
+  lesson: 03-operators
+- id: paste-before
+  editor: vim
+  keys: "P"
+  mode: normal
+  scope: vim
+  title: "Paste before cursor"
+  intents: ["paste before", "paste above", "put before", "insert copied text before"]
+  tier: 2
+  popularity: 75
+- id: delete-word
+  editor: vim
+  keys: "dw"
+  mode: normal
+  scope: vim
+  title: "Delete word"
+  intents: ["delete word", "remove word", "cut word", "erase word"]
+  tier: 2
+  popularity: 80
+- id: change-word
+  editor: vim
+  keys: "cw"
+  mode: normal
+  scope: vim
+  title: "Change word"
+  intents: ["change word", "replace word", "rewrite word", "retype word"]
+  tier: 2
+  popularity: 80
+- id: duplicate-line
+  editor: vim
+  keys: "yyp"
+  mode: normal
+  scope: vim
+  title: "Duplicate line"
+  intents: ["duplicate line", "copy line below", "clone line", "repeat line"]
+  tier: 2
+  popularity: 60
+- id: swap-lines
+  editor: vim
+  keys: "ddp"
+  mode: normal
+  scope: vim
+  title: "Swap line with next"
+  intents: ["swap lines", "move line down", "exchange lines", "transpose lines"]
+  tier: 3
+  popularity: 40
+- id: swap-chars
+  editor: vim
+  keys: "xp"
+  mode: normal
+  scope: vim
+  title: "Swap two characters"
+  intents: ["swap characters", "transpose letters", "fix typo swap", "exchange chars"]
+  tier: 3
+  popularity: 35
+- id: inner-word
+  editor: vim
+  keys: "iw"
+  mode: operator
+  scope: vim
+  title: "Inner word text object"
+  intents: ["inside word", "whole word", "current word", "word under cursor"]
+  tier: 1
+  popularity: 85
+  lesson: 04-text-objects
+- id: a-word
+  editor: vim
+  keys: "aw"
+  mode: operator
+  scope: vim
+  title: "A word (with space) text object"
+  intents: ["word with space", "around word", "word including whitespace", "whole word plus space"]
+  tier: 2
+  popularity: 65
+- id: change-inner-word
+  editor: vim
+  keys: "ciw"
+  mode: normal
+  scope: vim
+  title: "Change inner word"
+  intents: ["change word", "replace whole word", "retype word under cursor"]
+  tier: 1
+  popularity: 88
+  lesson: 04-text-objects
+- id: delete-a-word
+  editor: vim
+  keys: "daw"
+  mode: normal
+  scope: vim
+  title: "Delete a word with space"
+  intents: ["delete whole word", "remove word and space", "cut word", "delete word under cursor"]
+  tier: 2
+  popularity: 65
+- id: inner-quote
+  editor: vim
+  keys: "i\""
+  mode: operator
+  scope: vim
+  title: "Inside double quotes"
+  intents: ["inside quotes", "string contents", "text in quotes", "inner string"]
+  tier: 1
+  popularity: 75
+  lesson: 04-text-objects
+- id: a-quote
+  editor: vim
+  keys: "a\""
+  mode: operator
+  scope: vim
+  title: "Around double quotes"
+  intents: ["around quotes", "string with quotes", "quoted text including quotes", "whole string"]
+  tier: 2
+  popularity: 50
+- id: inner-single-quote
+  editor: vim
+  keys: "i'"
+  mode: operator
+  scope: vim
+  title: "Inside single quotes"
+  intents: ["inside single quotes", "string contents", "text in apostrophes", "inner string"]
+  tier: 2
+  popularity: 50
+- id: change-inner-quote
+  editor: vim
+  keys: "ci\""
+  mode: normal
+  scope: vim
+  title: "Change inside quotes"
+  intents: ["change string", "replace text in quotes", "rewrite string contents", "edit inside quotes"]
+  tier: 2
+  popularity: 70
+- id: inner-paren
+  editor: vim
+  keys: "i("
+  mode: operator
+  scope: vim
+  title: "Inside parentheses"
+  intents: ["inside parentheses", "inside brackets", "function arguments", "inner parens"]
+  tier: 1
+  popularity: 75
+  lesson: 04-text-objects
+- id: inner-block-b
+  editor: vim
+  keys: "ib"
+  mode: operator
+  scope: vim
+  title: "Inside () block (alias)"
+  intents: ["inside parentheses", "inner block", "inside round brackets", "arguments"]
+  tier: 3
+  popularity: 35
+- id: a-paren
+  editor: vim
+  keys: "a("
+  mode: operator
+  scope: vim
+  title: "Around parentheses"
+  intents: ["around parentheses", "parens and contents", "including brackets", "whole paren group"]
+  tier: 2
+  popularity: 45
+- id: inner-brace
+  editor: vim
+  keys: "i{"
+  mode: operator
+  scope: vim
+  title: "Inside braces"
+  intents: ["inside braces", "inside curly brackets", "block body", "function body"]
+  tier: 2
+  popularity: 65
+- id: a-brace
+  editor: vim
+  keys: "a{"
+  mode: operator
+  scope: vim
+  title: "Around braces"
+  intents: ["around braces", "whole block", "curly block including braces", "entire scope"]
+  tier: 3
+  popularity: 40
+- id: inner-bracket
+  editor: vim
+  keys: "i["
+  mode: operator
+  scope: vim
+  title: "Inside square brackets"
+  intents: ["inside square brackets", "array contents", "index contents", "inner brackets"]
+  tier: 3
+  popularity: 40
+- id: inner-tag
+  editor: vim
+  keys: "it"
+  mode: operator
+  scope: vim
+  title: "Inside HTML/XML tag"
+  intents: ["inside tag", "html tag content", "xml element contents", "inner tag"]
+  tier: 2
+  popularity: 50
+- id: a-tag
+  editor: vim
+  keys: "at"
+  mode: operator
+  scope: vim
+  title: "Around HTML/XML tag"
+  intents: ["around tag", "whole html element", "tag including markup", "entire element"]
+  tier: 3
+  popularity: 35
+- id: inner-paragraph
+  editor: vim
+  keys: "ip"
+  mode: operator
+  scope: vim
+  title: "Inner paragraph"
+  intents: ["paragraph", "current paragraph", "block of lines", "inner paragraph"]
+  tier: 2
+  popularity: 60
+- id: a-paragraph
+  editor: vim
+  keys: "ap"
+  mode: operator
+  scope: vim
+  title: "A paragraph with blank line"
+  intents: ["paragraph with blank line", "around paragraph", "whole paragraph", "paragraph plus spacing"]
+  tier: 3
+  popularity: 40
+- id: inner-sentence
+  editor: vim
+  keys: "is"
+  mode: operator
+  scope: vim
+  title: "Inner sentence"
+  intents: ["sentence", "current sentence", "inner sentence", "whole sentence"]
+  tier: 3
+  popularity: 30
+- id: undo
+  editor: vim
+  keys: "u"
+  mode: normal
+  scope: vim
+  title: "Undo"
+  intents: ["undo", "revert change", "go back", "oops", "ctrl z"]
+  tier: 1
+  popularity: 100
+  lesson: 05-undo-redo
+- id: redo
+  editor: vim
+  keys: "<C-r>"
+  mode: normal
+  scope: vim
+  title: "Redo"
+  intents: ["redo", "undo the undo", "ctrl y", "reapply change", "ctrl shift z"]
+  tier: 1
+  popularity: 95
+  lesson: 05-undo-redo
+- id: undo-line
+  editor: vim
+  keys: "U"
+  mode: normal
+  scope: vim
+  title: "Undo all changes on line"
+  intents: ["undo line changes", "restore line", "revert whole line", "undo line"]
+  tier: 3
+  popularity: 25
+- id: repeat
+  editor: vim
+  keys: "."
+  mode: normal
+  scope: vim
+  title: "Repeat last change"
+  intents: ["repeat", "do again", "repeat last action", "redo last edit", "dot repeat"]
+  tier: 1
+  popularity: 92
+  lesson: 05-undo-redo
+- id: undo-cmd
+  editor: vim
+  keys: ":undo"
+  mode: command
+  scope: vim
+  title: "Undo (command)"
+  intents: ["undo", "revert", "undo command", "go back"]
+  tier: 3
+  popularity: 30
+- id: earlier
+  editor: vim
+  keys: ":earlier {time}"
+  mode: command
+  scope: vim
+  title: "Go back in time"
+  intents: ["undo to time", "restore earlier version", "time travel undo", "go back minutes"]
+  tier: 3
+  popularity: 20
+- id: search-forward
+  editor: vim
+  keys: "/{pattern}"
+  mode: normal
+  scope: vim
+  title: "Search forward"
+  intents: ["search", "find", "ctrl f", "look for text", "search text in buffer"]
+  tier: 1
+  popularity: 98
+  lesson: 06-search
+- id: search-backward
+  editor: vim
+  keys: "?{pattern}"
+  mode: normal
+  scope: vim
+  title: "Search backward"
+  intents: ["search backward", "find previous", "reverse search", "look up text"]
+  tier: 2
+  popularity: 60
+- id: search-next
+  editor: vim
+  keys: "n"
+  mode: normal
+  scope: vim
+  title: "Next search match"
+  intents: ["next match", "find next", "next result", "search again", "f3"]
+  tier: 1
+  popularity: 92
+  lesson: 06-search
+- id: search-prev
+  editor: vim
+  keys: "N"
+  mode: normal
+  scope: vim
+  title: "Previous search match"
+  intents: ["previous match", "find previous", "previous result", "search back", "shift f3"]
+  tier: 1
+  popularity: 85
+  lesson: 06-search
+- id: search-word
+  editor: vim
+  keys: "*"
+  mode: normal
+  scope: vim
+  title: "Search word under cursor"
+  intents: ["find word under cursor", "search current word", "find other occurrences", "highlight word"]
+  tier: 1
+  popularity: 80
+  lesson: 06-search
+- id: search-word-back
+  editor: vim
+  keys: "#"
+  mode: normal
+  scope: vim
+  title: "Search word under cursor backward"
+  intents: ["find word under cursor backward", "previous occurrence of word", "search current word back", "reverse word search"]
+  tier: 2
+  popularity: 55
+- id: substitute-line-cmd
+  editor: vim
+  keys: ":s/old/new/"
+  mode: command
+  scope: vim
+  title: "Substitute on current line"
+  intents: ["replace on line", "substitute", "find and replace line", "swap text in line"]
+  tier: 2
+  popularity: 65
+- id: replace-all
+  editor: vim
+  keys: ":%s/old/new/g"
+  mode: command
+  scope: vim
+  title: "Replace all in file"
+  intents: ["find and replace", "replace all", "substitute everywhere", "global replace", "ctrl h"]
+  tier: 1
+  popularity: 92
+  lesson: 06-search
+- id: replace-confirm
+  editor: vim
+  keys: ":%s/old/new/gc"
+  mode: command
+  scope: vim
+  title: "Replace all with confirmation"
+  intents: ["replace with confirm", "interactive replace", "ask before replacing", "find and replace one by one"]
+  tier: 2
+  popularity: 65
+- id: no-highlight
+  editor: vim
+  keys: ":noh"
+  mode: command
+  scope: vim
+  title: "Clear search highlight"
+  intents: ["clear highlight", "remove search highlight", "stop highlighting", "hide matches"]
+  tier: 2
+  popularity: 75
+- id: repeat-substitute
+  editor: vim
+  keys: "&"
+  mode: normal
+  scope: vim
+  title: "Repeat last :s on line"
+  intents: ["repeat substitute", "replace again", "redo replacement", "repeat last replace"]
+  tier: 3
+  popularity: 25
+- id: visual-char
+  editor: vim
+  keys: "v"
+  mode: normal
+  scope: vim
+  title: "Visual mode (characters)"
+  intents: ["select text", "highlight", "visual mode", "mark text", "start selection"]
+  tier: 1
+  popularity: 95
+  lesson: 07-visual
+- id: visual-line
+  editor: vim
+  keys: "V"
+  mode: normal
+  scope: vim
+  title: "Visual line mode"
+  intents: ["select line", "select whole lines", "line selection", "highlight lines"]
+  tier: 1
+  popularity: 90
+  lesson: 07-visual
+- id: visual-block
+  editor: vim
+  keys: "<C-v>"
+  mode: normal
+  scope: vim
+  title: "Visual block mode"
+  intents: ["block selection", "column selection", "rectangle select", "multi line edit", "alt drag"]
+  tier: 1
+  popularity: 80
+  lesson: 07-visual
+- id: reselect
+  editor: vim
+  keys: "gv"
+  mode: normal
+  scope: vim
+  title: "Reselect last selection"
+  intents: ["reselect", "restore selection", "last selection", "select again"]
+  tier: 2
+  popularity: 50
+- id: visual-other-end
+  editor: vim
+  keys: "o"
+  mode: visual
+  scope: vim
+  title: "Jump to other end of selection"
+  intents: ["other end of selection", "swap selection end", "move selection anchor", "extend other side"]
+  tier: 3
+  popularity: 35
+- id: select-all
+  editor: vim
+  keys: "ggVG"
+  mode: normal
+  scope: vim
+  title: "Select whole file"
+  intents: ["select all", "ctrl a", "highlight everything", "select entire file"]
+  tier: 2
+  popularity: 70
+- id: visual-indent
+  editor: vim
+  keys: ">"
+  mode: visual
+  scope: vim
+  title: "Indent selection"
+  intents: ["indent selection", "shift selection right", "tab selected lines", "indent block"]
+  tier: 2
+  popularity: 60
+- id: visual-block-insert
+  editor: vim
+  keys: "I"
+  mode: visual
+  scope: vim
+  title: "Insert on every line of block"
+  intents: ["insert on multiple lines", "multi cursor insert", "prepend to many lines", "column insert"]
+  tier: 2
+  popularity: 55
+- id: visual-block-append
+  editor: vim
+  keys: "A"
+  mode: visual
+  scope: vim
+  title: "Append on every line of block"
+  intents: ["append to multiple lines", "multi cursor append", "add to end of many lines", "column append"]
+  tier: 3
+  popularity: 40
+- id: clipboard-yank
+  editor: vim
+  keys: "\"+y"
+  mode: normal
+  scope: vim
+  title: "Copy to system clipboard"
+  intents: ["copy to clipboard", "system clipboard", "copy outside vim", "ctrl c clipboard"]
+  tier: 2
+  popularity: 80
+- id: clipboard-paste
+  editor: vim
+  keys: "\"+p"
+  mode: normal
+  scope: vim
+  title: "Paste from system clipboard"
+  intents: ["paste from clipboard", "system paste", "paste from outside", "ctrl v clipboard"]
+  tier: 2
+  popularity: 80
+- id: paste-yank-register
+  editor: vim
+  keys: "\"0p"
+  mode: normal
+  scope: vim
+  title: "Paste last yank (not delete)"
+  intents: ["paste last copied", "paste yank not deleted text", "yank register", "paste previous copy"]
+  tier: 2
+  popularity: 50
+- id: named-register-yank
+  editor: vim
+  keys: "\"ay"
+  mode: normal
+  scope: vim
+  title: "Yank into register a"
+  intents: ["copy to named register", "save text to slot", "multiple clipboards", "store snippet"]
+  tier: 3
+  popularity: 35
+- id: black-hole-delete
+  editor: vim
+  keys: "\"_d"
+  mode: normal
+  scope: vim
+  title: "Delete without yanking"
+  intents: ["delete without copying", "black hole register", "delete keep clipboard", "discard text"]
+  tier: 3
+  popularity: 40
+- id: show-registers
+  editor: vim
+  keys: ":reg"
+  mode: command
+  scope: vim
+  title: "Show registers"
+  intents: ["show registers", "list clipboard", "view copied text", "clipboard history"]
+  tier: 2
+  popularity: 45
+- id: insert-register
+  editor: vim
+  keys: "<C-r>{reg}"
+  mode: insert
+  scope: vim
+  title: "Insert register contents"
+  intents: ["paste in insert mode", "insert register", "paste while typing", "insert yanked text"]
+  tier: 2
+  popularity: 50
+- id: insert-unnamed-register
+  editor: vim
+  keys: "<C-r>\""
+  mode: insert
+  scope: vim
+  title: "Paste last yank in insert mode"
+  intents: ["paste in insert mode", "insert copied text", "paste while typing", "insert clipboard"]
+  tier: 2
+  popularity: 50
+- id: record-macro
+  editor: vim
+  keys: "q{reg}"
+  mode: normal
+  scope: vim
+  title: "Record macro"
+  intents: ["record macro", "start recording", "automate", "record keystrokes", "repeat actions"]
+  tier: 2
+  popularity: 70
+- id: stop-macro
+  editor: vim
+  keys: "q"
+  mode: normal
+  scope: vim
+  title: "Stop recording macro"
+  intents: ["stop recording", "end macro", "finish recording", "stop macro"]
+  tier: 2
+  popularity: 65
+- id: play-macro
+  editor: vim
+  keys: "@{reg}"
+  mode: normal
+  scope: vim
+  title: "Run macro"
+  intents: ["play macro", "run macro", "replay recording", "execute macro"]
+  tier: 2
+  popularity: 70
+- id: replay-macro
+  editor: vim
+  keys: "@@"
+  mode: normal
+  scope: vim
+  title: "Repeat last macro"
+  intents: ["repeat macro", "run last macro again", "replay macro", "macro again"]
+  tier: 2
+  popularity: 55
+- id: macro-count
+  editor: vim
+  keys: "{n}@{reg}"
+  mode: normal
+  scope: vim
+  title: "Run macro n times"
+  intents: ["run macro many times", "repeat macro count", "batch macro", "macro multiple times"]
+  tier: 3
+  popularity: 40
+- id: set-mark
+  editor: vim
+  keys: "m{a-z}"
+  mode: normal
+  scope: vim
+  title: "Set mark"
+  intents: ["set mark", "bookmark", "remember position", "save location"]
+  tier: 2
+  popularity: 55
+- id: jump-mark-line
+  editor: vim
+  keys: "'{a-z}"
+  mode: normal
+  scope: vim
+  title: "Jump to mark line"
+  intents: ["go to mark line", "jump to bookmark", "return to saved line", "goto bookmark"]
+  tier: 2
+  popularity: 50
+- id: jump-mark-exact
+  editor: vim
+  keys: "`{a-z}"
+  mode: normal
+  scope: vim
+  title: "Jump to exact mark position"
+  intents: ["go to exact mark", "jump to bookmark column", "return to saved spot", "precise bookmark"]
+  tier: 3
+  popularity: 40
+- id: last-change-mark
+  editor: vim
+  keys: "`."
+  mode: normal
+  scope: vim
+  title: "Jump to last change"
+  intents: ["last edit location", "go to last change", "where i edited", "previous edit position"]
+  tier: 3
+  popularity: 40
+- id: list-marks
+  editor: vim
+  keys: ":marks"
+  mode: command
+  scope: vim
+  title: "List marks"
+  intents: ["list marks", "show bookmarks", "view marks", "all bookmarks"]
+  tier: 3
+  popularity: 30
+- id: last-change-g
+  editor: vim
+  keys: "g;"
+  mode: normal
+  scope: vim
+  title: "Go to older change position"
+  intents: ["previous edit", "last change position", "go back to edit", "change list back"]
+  tier: 3
+  popularity: 40
+- id: jump-back
+  editor: vim
+  keys: "<C-o>"
+  mode: normal
+  scope: vim
+  title: "Jump back"
+  intents: ["go back", "jump back", "previous location", "navigate back", "alt left"]
+  tier: 1
+  popularity: 85
+  lesson: 08-windows-buffers
+- id: jump-forward
+  editor: vim
+  keys: "<C-i>"
+  mode: normal
+  scope: vim
+  title: "Jump forward"
+  intents: ["go forward", "jump forward", "next location", "navigate forward", "alt right"]
+  tier: 2
+  popularity: 65
+- id: jump-last-position
+  editor: vim
+  keys: "''"
+  mode: normal
+  scope: vim
+  title: "Toggle to previous jump line"
+  intents: ["toggle last position", "go back to previous spot", "jump between two places", "return"]
+  tier: 3
+  popularity: 40
+- id: jumps-list
+  editor: vim
+  keys: ":jumps"
+  mode: command
+  scope: vim
+  title: "Show jump list"
+  intents: ["jump list", "navigation history", "show jumps", "location history"]
+  tier: 3
+  popularity: 25
+- id: split-horizontal
+  editor: vim
+  keys: "<C-w>s"
+  mode: normal
+  scope: vim
+  title: "Split window horizontally"
+  intents: ["split window", "horizontal split", "split screen", "divide window"]
+  tier: 1
+  popularity: 80
+  lesson: 08-windows-buffers
+- id: split-vertical
+  editor: vim
+  keys: "<C-w>v"
+  mode: normal
+  scope: vim
+  title: "Split window vertically"
+  intents: ["vertical split", "split side by side", "split screen vertically", "two columns"]
+  tier: 1
+  popularity: 85
+  lesson: 08-windows-buffers
+- id: window-left
+  editor: vim
+  keys: "<C-w>h"
+  mode: normal
+  scope: vim
+  title: "Go to left window"
+  intents: ["left window", "focus left pane", "move to left split", "switch pane left"]
+  tier: 2
+  popularity: 70
+- id: window-down
+  editor: vim
+  keys: "<C-w>j"
+  mode: normal
+  scope: vim
+  title: "Go to window below"
+  intents: ["window below", "focus lower pane", "move to bottom split", "switch pane down"]
+  tier: 2
+  popularity: 65
+- id: window-up
+  editor: vim
+  keys: "<C-w>k"
+  mode: normal
+  scope: vim
+  title: "Go to window above"
+  intents: ["window above", "focus upper pane", "move to top split", "switch pane up"]
+  tier: 2
+  popularity: 65
+- id: window-right
+  editor: vim
+  keys: "<C-w>l"
+  mode: normal
+  scope: vim
+  title: "Go to right window"
+  intents: ["right window", "focus right pane", "move to right split", "switch pane right"]
+  tier: 2
+  popularity: 70
+- id: window-next
+  editor: vim
+  keys: "<C-w>w"
+  mode: normal
+  scope: vim
+  title: "Cycle to next window"
+  intents: ["next window", "cycle windows", "switch pane", "other window"]
+  tier: 2
+  popularity: 65
+- id: window-close
+  editor: vim
+  keys: "<C-w>q"
+  mode: normal
+  scope: vim
+  title: "Close window"
+  intents: ["close window", "close split", "close pane", "quit split"]
+  tier: 2
+  popularity: 65
+- id: window-only
+  editor: vim
+  keys: "<C-w>o"
+  mode: normal
+  scope: vim
+  title: "Close all other windows"
+  intents: ["close other windows", "only this window", "maximize pane", "close other splits"]
+  tier: 3
+  popularity: 45
+- id: window-equal
+  editor: vim
+  keys: "<C-w>="
+  mode: normal
+  scope: vim
+  title: "Equalize window sizes"
+  intents: ["equal size windows", "balance splits", "even out panes", "resize equally"]
+  tier: 3
+  popularity: 40
+- id: window-maximize-height
+  editor: vim
+  keys: "<C-w>_"
+  mode: normal
+  scope: vim
+  title: "Maximize window height"
+  intents: ["maximize window height", "make split tallest", "expand pane vertically", "zoom pane"]
+  tier: 3
+  popularity: 25
+- id: split-cmd
+  editor: vim
+  keys: ":sp {file}"
+  mode: command
+  scope: vim
+  title: "Split and open file"
+  intents: ["split open file", "horizontal split file", "open file in split", "new split"]
+  tier: 2
+  popularity: 55
+- id: vsplit-cmd
+  editor: vim
+  keys: ":vs {file}"
+  mode: command
+  scope: vim
+  title: "Vertical split and open file"
+  intents: ["vertical split file", "open side by side", "vsplit", "open file in vertical pane"]
+  tier: 2
+  popularity: 60
+- id: edit-file
+  editor: vim
+  keys: ":e {file}"
+  mode: command
+  scope: vim
+  title: "Open file"
+  intents: ["open file", "edit file", "load file", "ctrl o", "go to file"]
+  tier: 1
+  popularity: 90
+  lesson: 08-windows-buffers
+- id: buffer-next
+  editor: vim
+  keys: ":bn"
+  mode: command
+  scope: vim
+  title: "Next buffer"
+  intents: ["next buffer", "next file", "switch file", "next open file"]
+  tier: 2
+  popularity: 65
+- id: buffer-prev
+  editor: vim
+  keys: ":bp"
+  mode: command
+  scope: vim
+  title: "Previous buffer"
+  intents: ["previous buffer", "previous file", "switch back file", "last open file"]
+  tier: 2
+  popularity: 60
+- id: buffer-delete
+  editor: vim
+  keys: ":bd"
+  mode: command
+  scope: vim
+  title: "Delete (close) buffer"
+  intents: ["close buffer", "close file", "unload file", "remove buffer"]
+  tier: 2
+  popularity: 60
+- id: buffer-list
+  editor: vim
+  keys: ":ls"
+  mode: command
+  scope: vim
+  title: "List buffers"
+  intents: ["list buffers", "open files", "show buffers", "list open files"]
+  tier: 2
+  popularity: 60
+- id: buffer-goto
+  editor: vim
+  keys: ":b {name}"
+  mode: command
+  scope: vim
+  title: "Switch to buffer by name or number"
+  intents: ["switch buffer", "go to buffer", "open buffer by name", "jump to file"]
+  tier: 2
+  popularity: 55
+- id: alternate-file
+  editor: vim
+  keys: "<C-^>"
+  mode: normal
+  scope: vim
+  title: "Switch to alternate file"
+  intents: ["previous file", "toggle last file", "alternate buffer", "switch between two files"]
+  tier: 2
+  popularity: 55
+- id: goto-file
+  editor: vim
+  keys: "gf"
+  mode: normal
+  scope: vim
+  title: "Open file under cursor"
+  intents: ["open file under cursor", "go to file path", "follow path", "jump to filename"]
+  tier: 3
+  popularity: 45
+- id: tab-new
+  editor: vim
+  keys: ":tabnew"
+  mode: command
+  scope: vim
+  title: "Open new tab"
+  intents: ["new tab", "open tab", "create tab", "ctrl t"]
+  tier: 2
+  popularity: 50
+- id: tab-next
+  editor: vim
+  keys: "gt"
+  mode: normal
+  scope: vim
+  title: "Next tab"
+  intents: ["next tab", "switch tab", "tab right", "ctrl tab"]
+  tier: 2
+  popularity: 50
+- id: tab-prev
+  editor: vim
+  keys: "gT"
+  mode: normal
+  scope: vim
+  title: "Previous tab"
+  intents: ["previous tab", "tab left", "switch tab back", "ctrl shift tab"]
+  tier: 2
+  popularity: 45
+- id: tab-close
+  editor: vim
+  keys: ":tabc"
+  mode: command
+  scope: vim
+  title: "Close tab"
+  intents: ["close tab", "remove tab", "quit tab", "ctrl w tab"]
+  tier: 3
+  popularity: 40
+- id: tab-only
+  editor: vim
+  keys: ":tabo"
+  mode: command
+  scope: vim
+  title: "Close other tabs"
+  intents: ["close other tabs", "only this tab", "keep one tab", "close remaining tabs"]
+  tier: 3
+  popularity: 25
+- id: fold-toggle
+  editor: vim
+  keys: "za"
+  mode: normal
+  scope: vim
+  title: "Toggle fold"
+  intents: ["toggle fold", "collapse expand", "fold unfold", "hide code block"]
+  tier: 2
+  popularity: 55
+- id: fold-close
+  editor: vim
+  keys: "zc"
+  mode: normal
+  scope: vim
+  title: "Close fold"
+  intents: ["close fold", "collapse", "fold code", "hide section"]
+  tier: 2
+  popularity: 45
+- id: fold-open
+  editor: vim
+  keys: "zo"
+  mode: normal
+  scope: vim
+  title: "Open fold"
+  intents: ["open fold", "expand", "unfold", "show section"]
+  tier: 2
+  popularity: 45
+- id: fold-open-all
+  editor: vim
+  keys: "zR"
+  mode: normal
+  scope: vim
+  title: "Open all folds"
+  intents: ["open all folds", "expand all", "unfold everything", "show all code"]
+  tier: 2
+  popularity: 45
+- id: fold-close-all
+  editor: vim
+  keys: "zM"
+  mode: normal
+  scope: vim
+  title: "Close all folds"
+  intents: ["close all folds", "collapse all", "fold everything", "hide all blocks"]
+  tier: 2
+  popularity: 45
+- id: fold-create
+  editor: vim
+  keys: "zf{motion}"
+  mode: normal
+  scope: vim
+  title: "Create fold"
+  intents: ["create fold", "make fold", "fold selection", "manual fold"]
+  tier: 3
+  popularity: 30
+- id: increment
+  editor: vim
+  keys: "<C-a>"
+  mode: normal
+  scope: vim
+  title: "Increment number"
+  intents: ["increment number", "increase number", "add one", "count up"]
+  tier: 2
+  popularity: 60
+- id: decrement
+  editor: vim
+  keys: "<C-x>"
+  mode: normal
+  scope: vim
+  title: "Decrement number"
+  intents: ["decrement number", "decrease number", "subtract one", "count down"]
+  tier: 2
+  popularity: 55
+- id: visual-increment-seq
+  editor: vim
+  keys: "g<C-a>"
+  mode: visual
+  scope: vim
+  title: "Increment as sequence"
+  intents: ["number sequence", "incrementing list", "auto number lines", "sequential numbers"]
+  tier: 3
+  popularity: 30
+- id: insert-delete-word
+  editor: vim
+  keys: "<C-w>"
+  mode: insert
+  scope: vim
+  title: "Delete word before cursor"
+  intents: ["delete previous word", "ctrl backspace", "remove word while typing", "erase last word"]
+  tier: 2
+  popularity: 65
+- id: insert-delete-line
+  editor: vim
+  keys: "<C-u>"
+  mode: insert
+  scope: vim
+  title: "Delete to start of line"
+  intents: ["delete to line start", "erase typed line", "clear line while typing", "remove before cursor"]
+  tier: 2
+  popularity: 50
+- id: insert-complete-next
+  editor: vim
+  keys: "<C-n>"
+  mode: insert
+  scope: vim
+  title: "Autocomplete next match"
+  intents: ["autocomplete", "complete word", "word completion", "suggest word"]
+  tier: 2
+  popularity: 60
+- id: insert-complete-prev
+  editor: vim
+  keys: "<C-p>"
+  mode: insert
+  scope: vim
+  title: "Autocomplete previous match"
+  intents: ["autocomplete previous", "complete word backwards", "previous suggestion", "word completion"]
+  tier: 3
+  popularity: 45
+- id: insert-indent
+  editor: vim
+  keys: "<C-t>"
+  mode: insert
+  scope: vim
+  title: "Indent line in insert mode"
+  intents: ["indent while typing", "add indent in insert mode", "shift right insert", "tab line"]
+  tier: 3
+  popularity: 30
+- id: insert-dedent
+  editor: vim
+  keys: "<C-d>"
+  mode: insert
+  scope: vim
+  title: "Dedent line in insert mode"
+  intents: ["dedent while typing", "remove indent in insert mode", "shift left insert", "outdent line"]
+  tier: 3
+  popularity: 30
+- id: insert-file-complete
+  editor: vim
+  keys: "<C-x><C-f>"
+  mode: insert
+  scope: vim
+  title: "Complete file path"
+  intents: ["complete filename", "path completion", "autocomplete file path", "file name suggestion"]
+  tier: 3
+  popularity: 30
+- id: run-shell
+  editor: vim
+  keys: ":!{cmd}"
+  mode: command
+  scope: vim
+  title: "Run shell command"
+  intents: ["run shell command", "terminal command", "execute command", "bash command", "run program"]
+  tier: 2
+  popularity: 60
+- id: read-file
+  editor: vim
+  keys: ":r {file}"
+  mode: command
+  scope: vim
+  title: "Insert file contents"
+  intents: ["insert file", "read file into buffer", "import file contents", "paste file"]
+  tier: 3
+  popularity: 35
+- id: read-shell
+  editor: vim
+  keys: ":r !{cmd}"
+  mode: command
+  scope: vim
+  title: "Insert shell command output"
+  intents: ["insert command output", "paste shell output", "read command result", "embed output"]
+  tier: 3
+  popularity: 35
+- id: filter-shell
+  editor: vim
+  keys: ":%!{cmd}"
+  mode: command
+  scope: vim
+  title: "Filter buffer through command"
+  intents: ["filter through command", "pipe file to program", "format with external tool", "sort with shell"]
+  tier: 3
+  popularity: 30
+- id: normal-cmd
+  editor: vim
+  keys: ":norm {cmds}"
+  mode: command
+  scope: vim
+  title: "Run normal commands on lines"
+  intents: ["run command on every line", "apply keys to range", "batch edit lines", "normal on range"]
+  tier: 3
+  popularity: 40
+- id: global-cmd
+  editor: vim
+  keys: ":g/{pattern}/{cmd}"
+  mode: command
+  scope: vim
+  title: "Run command on matching lines"
+  intents: ["run on matching lines", "global command", "act on lines matching", "batch by pattern"]
+  tier: 3
+  popularity: 40
+- id: global-delete
+  editor: vim
+  keys: ":g/{pattern}/d"
+  mode: command
+  scope: vim
+  title: "Delete matching lines"
+  intents: ["delete matching lines", "remove lines containing", "filter out lines", "delete all lines with"]
+  tier: 2
+  popularity: 50
+- id: vglobal-delete
+  editor: vim
+  keys: ":v/{pattern}/d"
+  mode: command
+  scope: vim
+  title: "Delete non-matching lines"
+  intents: ["keep only matching lines", "delete lines not containing", "filter lines", "remove other lines"]
+  tier: 3
+  popularity: 40
+- id: sort-lines
+  editor: vim
+  keys: ":sort"
+  mode: command
+  scope: vim
+  title: "Sort lines"
+  intents: ["sort lines", "alphabetize", "order lines", "sort file"]
+  tier: 2
+  popularity: 50
+- id: cmd-history
+  editor: vim
+  keys: "q:"
+  mode: normal
+  scope: vim
+  title: "Command-line history window"
+  intents: ["command history", "previous commands", "edit past commands", "history window"]
+  tier: 3
+  popularity: 25
+- id: set-option
+  editor: vim
+  keys: ":set {option}"
+  mode: command
+  scope: vim
+  title: "Set an option"
+  intents: ["change setting", "set option", "configure", "toggle setting"]
+  tier: 2
+  popularity: 55
+- id: line-numbers
+  editor: vim
+  keys: ":set number"
+  mode: command
+  scope: vim
+  title: "Show line numbers"
+  intents: ["show line numbers", "line numbers", "enable numbering", "gutter numbers"]
+  tier: 2
+  popularity: 70
+- id: relative-numbers
+  editor: vim
+  keys: ":set relativenumber"
+  mode: command
+  scope: vim
+  title: "Relative line numbers"
+  intents: ["relative line numbers", "relative numbering", "hybrid numbers", "line offsets"]
+  tier: 3
+  popularity: 45
+- id: paste-mode
+  editor: vim
+  keys: ":set paste"
+  mode: command
+  scope: vim
+  title: "Toggle paste mode"
+  intents: ["paste mode", "paste without autoindent", "fix paste indent", "raw paste"]
+  tier: 3
+  popularity: 30
+- id: help
+  editor: vim
+  keys: ":help {topic}"
+  mode: command
+  scope: vim
+  title: "Open help"
+  intents: ["help", "documentation", "manual", "how to", "docs"]
+  tier: 2
+  popularity: 65
+- id: indent-line
+  editor: vim
+  keys: ">>"
+  mode: normal
+  scope: vim
+  title: "Indent line"
+  intents: ["indent line", "shift line right", "add indentation", "tab line"]
+  tier: 2
+  popularity: 70
+- id: dedent-line
+  editor: vim
+  keys: "<<"
+  mode: normal
+  scope: vim
+  title: "Unindent line"
+  intents: ["unindent line", "dedent line", "shift line left", "outdent line"]
+  tier: 2
+  popularity: 65
+- id: reindent-line
+  editor: vim
+  keys: "=="
+  mode: normal
+  scope: vim
+  title: "Auto-indent line"
+  intents: ["auto indent line", "fix line indentation", "reindent", "align line"]
+  tier: 3
+  popularity: 45
+- id: reindent-file
+  editor: vim
+  keys: "gg=G"
+  mode: normal
+  scope: vim
+  title: "Re-indent whole file"
+  intents: ["format whole file", "fix indentation everywhere", "reindent file", "beautify"]
+  tier: 2
+  popularity: 55
+- id: spell-on
+  editor: vim
+  keys: ":set spell"
+  mode: command
+  scope: vim
+  title: "Enable spell check"
+  intents: ["spell check", "enable spelling", "check spelling", "spellcheck on"]
+  tier: 3
+  popularity: 35
+- id: spell-next
+  editor: vim
+  keys: "]s"
+  mode: normal
+  scope: vim
+  title: "Next misspelled word"
+  intents: ["next spelling error", "next typo", "next misspelling", "find spelling mistake"]
+  tier: 3
+  popularity: 25
+- id: spell-prev
+  editor: vim
+  keys: "[s"
+  mode: normal
+  scope: vim
+  title: "Previous misspelled word"
+  intents: ["previous spelling error", "previous typo", "previous misspelling", "back to spelling mistake"]
+  tier: 3
+  popularity: 20
+- id: spell-suggest
+  editor: vim
+  keys: "z="
+  mode: normal
+  scope: vim
+  title: "Spelling suggestions"
+  intents: ["spelling suggestions", "fix spelling", "correct word", "suggest correction"]
+  tier: 3
+  popularity: 30
+- id: spell-add
+  editor: vim
+  keys: "zg"
+  mode: normal
+  scope: vim
+  title: "Add word to dictionary"
+  intents: ["add word to dictionary", "mark spelling good", "accept word", "ignore spelling"]
+  tier: 3
+  popularity: 20
+- id: quickfix-open
+  editor: vim
+  keys: ":copen"
+  mode: command
+  scope: vim
+  title: "Open quickfix list"
+  intents: ["quickfix", "error list", "open problems", "list of results"]
+  tier: 3
+  popularity: 40
+- id: quickfix-close
+  editor: vim
+  keys: ":cclose"
+  mode: command
+  scope: vim
+  title: "Close quickfix list"
+  intents: ["close quickfix", "hide error list", "close problems", "close results"]
+  tier: 3
+  popularity: 30
+- id: quickfix-next
+  editor: vim
+  keys: ":cn"
+  mode: command
+  scope: vim
+  title: "Next quickfix item"
+  intents: ["next error", "next problem", "next result", "next quickfix"]
+  tier: 3
+  popularity: 40
+- id: quickfix-prev
+  editor: vim
+  keys: ":cp"
+  mode: command
+  scope: vim
+  title: "Previous quickfix item"
+  intents: ["previous error", "previous problem", "previous result", "prev quickfix"]
+  tier: 3
+  popularity: 35
+- id: vimgrep
+  editor: vim
+  keys: ":vimgrep /{pattern}/ **"
+  mode: command
+  scope: vim
+  title: "Search across files"
+  intents: ["search in project", "find in files", "grep files", "search all files", "ctrl shift f"]
+  tier: 3
+  popularity: 40
+- id: cdo
+  editor: vim
+  keys: ":cdo {cmd}"
+  mode: command
+  scope: vim
+  title: "Run command on each quickfix entry"
+  intents: ["replace in all files", "project wide replace", "run on every result", "batch edit results"]
+  tier: 3
+  popularity: 30
+- id: make
+  editor: vim
+  keys: ":make"
+  mode: command
+  scope: vim
+  title: "Run make and load errors"
+  intents: ["build", "compile", "run make", "build project"]
+  tier: 3
+  popularity: 25
+- id: redraw
+  editor: vim
+  keys: "<C-l>"
+  mode: normal
+  scope: vim
+  title: "Redraw screen"
+  intents: ["redraw screen", "refresh display", "clear screen artifacts", "repaint"]
+  tier: 3
+  popularity: 20
+- id: file-info
+  editor: vim
+  keys: "<C-g>"
+  mode: normal
+  scope: vim
+  title: "Show file info"
+  intents: ["file name", "show file info", "current position", "which file", "file status"]
+  tier: 3
+  popularity: 30
+- id: word-count
+  editor: vim
+  keys: "g<C-g>"
+  mode: normal
+  scope: vim
+  title: "Count words"
+  intents: ["word count", "count characters", "count lines", "document statistics"]
+  tier: 3
+  popularity: 25

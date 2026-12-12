@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<title>You finally quit Vim | yankr</title>
+<script>try{var t=localStorage.getItem("yankr:theme");if(t){var m={dark:"catppuccin-mocha",light:"catppuccin-latte"};document.documentElement.dataset.theme=m[t]||t}}catch(e){}</script>
+<link rel="stylesheet" href="/src/themes.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="saved">
+<main class="saved-main">
+  <pre id="term" class="term" aria-live="polite"></pre>
+  <section id="after" class="after" hidden>
+    <h1>You finally quit Vim.</h1>
+    <p class="meme" id="meme">Somewhere, a power cable is breathing a sigh of relief.</p>
+    <p id="quip">Most people close the tab and hope for the best. You typed the real thing, so you are one of us now.</p>
+    <p class="tip">Cheat sheet: <kbd>:wq</kbd> or <kbd>ZZ</kbd> saves and quits, <kbd>:q!</kbd> or <kbd>ZQ</kbd> quits without saving.</p>
+    <nav class="saved-nav">
+      <a href="/" id="home"><kbd>⏎</kbd> back to search</a>
+      <a href="/practice/"><kbd>p</kbd> practice</a>
+      <a href="/type/"><kbd>t</kbd> typing test</a>
+    </nav>
+  </section>
+  <div class="rain" id="rain" aria-hidden="true"></div>
+</main>
+<script type="module" src="/src/saved.ts"></script>
+</body>
+</html>

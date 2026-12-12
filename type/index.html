@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Typing Test · yankr</title>
+  <meta name="description" content="A terminal-style typing speed test: English, code and keybinds." />
+  <script>
+    try { var t = localStorage.getItem("yankr:theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+<link rel="stylesheet" href="/src/themes.css">
+</head>
+<body class="type-page">
+  <h1 style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">yankr typing test for programmers</h1>
+  <div class="ty">
+    <header class="ty-head">
+      <a href="/" class="ty-prompt" aria-label="yankr home"><span class="ty-chev">❯</span> yankr <span class="ty-cmd">type</span></a>
+      <a href="/" class="ty-home">← home</a>
+    </header>
+    <nav class="ty-bar" id="ty-bar" aria-label="Test mode"></nav>
+    <main class="ty-main" id="ty-main">
+      <div class="ty-live" aria-live="off"><span id="ty-wpm" class="ty-wpm">0</span><span id="ty-count" class="ty-count"></span></div>
+      <div class="ty-words-wrap" id="ty-wrap">
+        <div class="ty-words" id="ty-words"></div>
+        <div class="ty-caret" id="ty-caret" aria-hidden="true"></div>
+        <div class="ty-blur-msg" id="ty-blur" hidden>click or press any key to focus</div>
+      </div>
+      <input id="ty-input" class="ty-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type here" />
+      <section class="ty-result" id="ty-result" hidden aria-live="polite"></section>
+      <p class="ty-hints"><kbd>tab</kbd>+<kbd>enter</kbd> restart · <kbd>esc</kbd> <kbd>:</kbd> commands · <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>p</kbd> cycle mode · <kbd>tab</kbd><kbd>tab</kbd> mode bar</p>
+    </main>
+    <footer class="ty-status" id="ty-status"></footer>
+  </div>
+  <script type="module" src="/src/typing.ts"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>yankr</title>
+<meta name="description" content="yankr: instant keybind search for Vim, Neovim and LazyVim.">
+<script>try{var t=localStorage.getItem("yankr:theme");if(t){t=t=="dark"?"catppuccin-mocha":t=="light"?"catppuccin-latte":t;document.documentElement.dataset.theme=t}}catch(e){}</script>
+<link rel="stylesheet" href="/src/styles.css">
+<link rel="stylesheet" href="/src/themes.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/>
+  <feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -8" result="g"/>
+  <feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
+</svg>
+<main class="stage">
+  <h1 class="sr-only">yankr: search Vim, Neovim and LazyVim keybinds</h1>
+  <div class="wordmark">yankr<span class="dim"> // vim keybind search</span></div>
+  <div class="panel" id="panel">
+    <div class="bar">
+      <span class="prompt" aria-hidden="true">❯</span>
+      <div class="field">
+        <input id="q" type="text" autocomplete="off" spellcheck="false" autocapitalize="off"
+          aria-label="Search keybinds" role="combobox" aria-expanded="false"
+          aria-controls="results" aria-autocomplete="list">
+        <span class="ph" id="ph" aria-hidden="true"><span id="phText"></span><span class="caret"></span></span>
+      </div>
+      <div class="chips">
+        <button class="chip" id="chipEditor" type="button" data-mnemonic="e" data-tip="Editor filter" data-tip-body="Choose which editor's keybinds to search. Press e to cycle through them. Only Vim is available for now; Emacs and others will appear here later.">all</button>
+        <button class="chip" id="chipLazy" type="button" data-mnemonic="l" aria-pressed="false" data-tip="LazyVim only" data-tip-body="Show only LazyVim's default keybinds, which use Space as the leader key. Turn it off to also see plain Vim, Neovim and plugin keybinds. Press l to toggle.">lazyvim</button>
+      </div>
+    </div>
+    <div class="drop" id="drop">
+      <div class="drop-in">
+        <div class="list-wrap">
+          <div class="goo"><div class="pill" id="pill"></div></div>
+          <ul id="results" role="listbox" aria-label="Keybinds"></ul>
+        </div>
+        <div class="empty" id="empty" hidden>no match. try another word.</div>
+      </div>
+    </div>
+  </div>
+  <nav class="hints" aria-label="Shortcuts">
+    <a href="/learn/" data-mnemonic="m" id="hintManual" data-tip="Manual" data-tip-body="Short lessons on the 20% of Vim that does 80% of the work, plus a list of every command. Press m."><kbd>m</kbd> manual</a>
+    <button type="button" data-mnemonic="t" id="hintTheme" data-tip="Colorscheme" data-tip-body="Pick from 35+ light and dark themes with a live preview. Esc cancels, Enter keeps your choice. Press t."><kbd>t</kbd> theme</button>
+    <button type="button" id="hintPalette" data-tip="Command menu" data-tip-body="Jump to any page, switch theme, or try a Vim command in the practice playground. Press Cmd+K or Ctrl+K, or type : anywhere."><kbd>⌘K</kbd> commands</button>
+    <button type="button" id="hintHelp" data-tip="Keys and notation" data-tip-body="How to read keybinds like &lt;leader&gt; and &lt;C-f&gt;, plus every shortcut on this page. Press ?."><kbd>?</kbd> keys</button>
+  </nav>
+  <!--seo:popular-->
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="help" id="help" aria-labelledby="helpTitle">
+  <header class="help-head">
+    <h2 id="helpTitle">Reading the keys</h2>
+    <span class="help-close"><kbd>esc</kbd> close</span>
+  </header>
+  <div class="help-grid">
+    <section>
+      <h3>Notation</h3>
+      <dl>
+        <dt><kbd>&lt;leader&gt;</kbd></dt><dd>Your prefix key. In LazyVim it is <b>Space</b>, so <kbd>&lt;leader&gt;ff</kbd> means Space, then f, then f.</dd>
+        <dt><kbd>&lt;C-f&gt;</kbd></dt><dd>Hold Ctrl and press f.</dd>
+        <dt><kbd>&lt;S-h&gt;</kbd></dt><dd>Hold Shift and press h.</dd>
+        <dt><kbd>&lt;A-j&gt;</kbd> <kbd>&lt;M-j&gt;</kbd></dt><dd>Hold Alt (Option on Mac) and press j.</dd>
+        <dt><kbd>&lt;CR&gt;</kbd> <kbd>&lt;Esc&gt;</kbd> <kbd>&lt;BS&gt;</kbd></dt><dd>Enter, Escape, Backspace.</dd>
+        <dt><kbd>G</kbd></dt><dd>A capital letter means Shift+g.</dd>
+        <dt><kbd>gg</kbd> <kbd>dd</kbd></dt><dd>Press the keys one after another, not together.</dd>
+        <dt><kbd>:wq</kbd></dt><dd>Type it, then press Enter.</dd>
+        <dt><kbd>{motion}</kbd></dt><dd>A placeholder for any motion, such as w, $ or j.</dd>
+      </dl>
+    </section>
+    <section>
+      <h3>This page</h3>
+      <dl>
+        <dt><kbd>/</kbd></dt><dd>Focus the search box.</dd>
+        <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Move through results. Ctrl+n and Ctrl+p work too.</dd>
+        <dt><kbd>⏎</kbd></dt><dd>Copy the selected keybind.</dd>
+        <dt><kbd>⇧⏎</kbd></dt><dd>Open its lesson, or the full command list.</dd>
+        <dt><kbd>⌘K</kbd> <kbd>:</kbd></dt><dd>Command menu: pages, themes, practice.</dd>
+        <dt><kbd>m</kbd> <kbd>t</kbd> <kbd>l</kbd> <kbd>e</kbd></dt><dd>Type one letter and press Tab to run it: manual, theme, LazyVim filter, editor. After Esc, the letter alone works.</dd>
+        <dt><kbd>⌫</kbd></dt><dd>Go back to the previous page.</dd>
+        <dt><kbd>?</kbd></dt><dd>Open this help (empty search box).</dd>
+        <dt><kbd>esc</kbd></dt><dd>Close, clear, then leave the box.</dd>
+      </dl>
+    </section>
+  </div>
+</dialog>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

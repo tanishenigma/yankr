@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#11111b"/>
+  <rect x="60" y="60" width="1080" height="510" rx="24" fill="#1e1e2e" stroke="#313244" stroke-width="2"/>
+  <rect x="60" y="60" width="1080" height="56" rx="24" fill="#181825"/>
+  <rect x="60" y="92" width="1080" height="24" fill="#181825"/>
+  <circle cx="104" cy="88" r="9" fill="#f38ba8"/>
+  <circle cx="134" cy="88" r="9" fill="#f9e2af"/>
+  <circle cx="164" cy="88" r="9" fill="#a6e3a1"/>
+  <text x="600" y="95" text-anchor="middle" font-family="Menlo, 'JetBrains Mono', monospace" font-size="20" fill="#7f849c">~/yankr</text>
+  <g font-family="Menlo, 'JetBrains Mono', ui-monospace, monospace">
+    <text x="130" y="300" font-size="120" font-weight="700"><tspan fill="#cba6f7">❯</tspan><tspan fill="#cdd6f4" dx="30">yankr</tspan></text>
+    <text x="134" y="390" font-size="44" fill="#a6adc8">find any vim keybind instantly<tspan fill="#cba6f7">▍</tspan></text>
+    <text x="134" y="490" font-size="28" fill="#89b4fa">vim · neovim · lazyvim<tspan fill="#6c7086">   yankr.xyz</tspan></text>
+  </g>
+</svg>

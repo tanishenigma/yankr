@@ -1,0 +1,78 @@
+.type-page { background: var(--base); color: var(--text); margin: 0; overflow-x: hidden; }
+.ty { box-sizing: border-box; min-height: 100vh; min-height: 100dvh; max-width: 1120px; margin: 0 auto; padding: 16px;
+  display: flex; flex-direction: column; gap: 20px; font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; }
+.ty *, .ty *::before, .ty *::after { box-sizing: border-box; }
+.ty-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ty-prompt { color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.05rem; }
+.ty-chev { color: var(--green); }
+.ty-cmd { color: var(--mauve); }
+.ty-home { color: var(--overlay1); text-decoration: none; font-size: .85rem; }
+.ty-home:hover, .ty-home:focus-visible { color: var(--blue); }
+
+.ty-bar { display: flex; flex-wrap: wrap; gap: 4px 14px; background: var(--mantle); border: 1px solid var(--surface0);
+  border-radius: 8px; padding: 6px 10px; font-size: .8rem; }
+.ty-group { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; }
+.ty-group + .ty-group { border-left: 1px solid var(--surface1); padding-left: 12px; }
+.ty-opt { background: none; border: 0; color: var(--overlay1); font: inherit; padding: 4px 6px; border-radius: 4px; cursor: pointer; }
+.ty-opt:hover { color: var(--text); }
+.ty-opt:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.ty-opt[aria-pressed="true"] { color: var(--mauve); }
+
+/* centered column: the test sits in the middle of the page, both ways */
+.ty-main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; width: min(100%, 980px); margin: 0 auto; padding-bottom: 8vh; }
+.ty-live { display: flex; gap: 16px; align-items: baseline; min-height: 1.6em; }
+.ty-wpm { color: var(--mauve); font-size: 1.5rem; font-weight: 700; }
+.ty-count { color: var(--yellow); font-size: 1.1rem; }
+.ty-main:not(.running) .ty-wpm { visibility: hidden; }
+
+.ty-words-wrap { --lh: 3.1rem; position: relative; height: calc(var(--lh) * 3); overflow: hidden; font-size: clamp(1.5rem, 2.8vw, 2.1rem); cursor: text; }
+.ty-words { display: flex; flex-wrap: wrap; align-content: flex-start; column-gap: .6em; line-height: var(--lh);
+  transition: transform .12s ease-out; will-change: transform; }
+.ty-word { white-space: pre; }
+.ty-word.err { text-decoration: underline var(--red); text-underline-offset: 6px; }
+.ty-c { color: var(--overlay1); }
+.ty-c.ok { color: var(--text); }
+.ty-c.bad { color: var(--red); }
+.ty-c.extra { color: var(--maroon, var(--red)); opacity: .75; }
+.ty-caret { position: absolute; left: 0; top: 0; width: .6em; height: 1.2em; background: var(--mauve); opacity: .45;
+  border-radius: 2px; transition: transform .08s linear; pointer-events: none; }
+/* caret styles. underscore sits just under the baseline; block covers the next char; bar is a thin line */
+.ty-words-wrap[data-caret="underscore"] .ty-caret { height: 3px; opacity: 1; margin-top: .5em; }
+.ty-words-wrap[data-caret="block"] .ty-caret { opacity: .35; }
+.ty-words-wrap[data-caret="bar"] .ty-caret { width: 3px; opacity: 1; height: 1.25em; }
+.ty-main:not(.running) .ty-caret { animation: ty-blink 1s steps(1) infinite; }
+@keyframes ty-blink { 50% { opacity: 0; } }
+.ty-words-wrap.blurred .ty-words { opacity: .35; filter: blur(4px); transition: filter .15s, opacity .15s; }
+.ty-words-wrap.blurred .ty-caret { display: none; }
+.ty-blur-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 2; font-size: .9rem; color: var(--text); }
+.ty-blur-msg[hidden] { display: none; }
+.ty-input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; font-size: 16px; }
+
+.ty-result { background: var(--mantle); border: 1px solid var(--surface0); border-radius: 8px; padding: 16px; display: grid; gap: 14px; }
+.ty-big { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; }
+.ty-stat { display: flex; flex-direction: column; }
+.ty-stat b { font-size: 2.4rem; color: var(--mauve); line-height: 1.1; }
+.ty-stat small, .ty-k { color: var(--overlay1); font-size: .75rem; }
+.ty-pb { color: var(--yellow); font-size: .85rem; }
+.ty-small { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: .9rem; color: var(--subtext1); }
+.ty-small span b { color: var(--text); font-weight: 600; }
+.ty-chars .g { color: var(--green); } .ty-chars .r { color: var(--red); } .ty-chars .p { color: var(--peach); } .ty-chars .o { color: var(--overlay2); }
+.ty-chart { width: 100%; height: 90px; display: block; }
+
+.ty-hints { color: var(--overlay0); font-size: .75rem; margin: 0; }
+.ty-hints kbd { background: var(--surface0); color: var(--subtext1); border-radius: 3px; padding: 0 4px; font: inherit; }
+
+.ty-status { display: flex; gap: 12px; align-items: center; background: var(--crust); font-size: .78rem; border-radius: 4px; overflow: hidden; white-space: nowrap; }
+.ty-status .mode { background: var(--mauve); color: var(--crust); font-weight: 700; padding: 3px 10px; }
+.ty-status .info { color: var(--subtext0); overflow: hidden; text-overflow: ellipsis; flex: 1; }
+.ty-status .wpm { color: var(--mauve); padding-right: 10px; }
+
+@media (max-width: 520px) {
+  .ty-words-wrap { --lh: 2.3rem; font-size: 1.3rem; }
+  .ty-group + .ty-group { border-left: 0; padding-left: 0; }
+  .ty-stat b { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ty-caret, .ty-words { transition: none; } }
+
+/* [hidden] must win over display:grid, else an empty result box shows */
+.ty-result[hidden] { display: none; }

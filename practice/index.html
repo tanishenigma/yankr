@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Practice Vim · yankr</title>
+<meta name="description" content="Practise Vim commands in a real Vim editor: drills, par scores and a sandbox.">
+<script>try{var t=localStorage.getItem("yankr:theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/src/themes.css">
+</head>
+<body class="practice">
+<div class="pr-layout">
+  <header class="pr-head">
+    <a href="/" class="pr-home">yankr</a>
+    <span class="pr-sep">/</span><span>practice</span>
+    <nav class="pr-modes"><a href="/practice/">Drills</a><a href="/practice/?sandbox">Sandbox</a><a href="/learn/">Learn</a></nav>
+  </header>
+  <main class="pr-main">
+    <section id="task" class="pr-task" aria-live="polite">
+      <div class="pr-lesson" id="lesson"></div>
+      <h1 id="task-title">Loading…</h1>
+      <p id="explain" class="pr-explain"></p>
+      <div class="pr-meta"><span id="stats"></span><kbd id="hint" class="pr-hint" hidden></kbd><button type="button" id="next" class="pr-next" hidden>next drill <kbd>⇥</kbd></button></div>
+    </section>
+    <section class="pr-target-wrap drill-only" aria-label="Target text">
+      <div class="pr-label">Target</div>
+      <pre id="target" class="pr-target"></pre>
+    </section>
+    <section class="pr-editor-wrap">
+      <div id="editor" class="pr-editor"><div id="loading" class="pr-loading">Loading editor…</div></div>
+      <div class="pr-status">
+        <span id="mode" class="pr-mode" data-m="normal">NORMAL</span>
+        <span id="keys" class="pr-keys"></span>
+        <span id="pos" class="pr-pos">1:1</span>
+      </div>
+    </section>
+    <div class="pr-hotkeys">
+      <span class="drill-only"><kbd>Alt</kbd>+<kbd>n</kbd> next</span>
+      <span class="drill-only"><kbd>Alt</kbd>+<kbd>p</kbd> prev</span>
+      <span><kbd>Alt</kbd>+<kbd>r</kbd> reset</span>
+      <span class="drill-only"><kbd>Alt</kbd>+<kbd>h</kbd> hint</span>
+      <span><kbd>Alt</kbd>+<kbd>e</kbd> focus editor</span>
+      <span class="drill-only"><kbd>Tab</kbd> next when solved</span>
+    </div>
+  </main>
+  <aside class="pr-side drill-only" aria-label="Drills">
+    <div class="pr-label">Drills <span id="progress"></span></div>
+    <nav id="drills"></nav>
+  </aside>
+</div>
+<div id="toast" class="pr-toast" role="status"></div>
+<script type="module" src="/src/practice.ts"></script>
+</body>
+</html>

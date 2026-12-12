@@ -1,0 +1,250 @@
+# Common non-default Neovim plugin commands.
+- id: pl-telescope-find-files
+  editor: vim
+  keys: ":Telescope find_files"
+  mode: command
+  scope: plugin:telescope
+  title: "Telescope find files"
+  intents: ["find file", "search files by name", "fuzzy find file", "open file"]
+  tier: 2
+  popularity: 70
+
+- id: pl-telescope-live-grep
+  editor: vim
+  keys: ":Telescope live_grep"
+  mode: command
+  scope: plugin:telescope
+  title: "Telescope live grep"
+  intents: ["search text in project", "grep", "find in files", "full text search"]
+  tier: 2
+  popularity: 70
+
+- id: pl-telescope-buffers
+  editor: vim
+  keys: ":Telescope buffers"
+  mode: command
+  scope: plugin:telescope
+  title: "Telescope buffers"
+  intents: ["list open buffers", "switch buffer", "pick open file", "telescope buffers"]
+  tier: 2
+  popularity: 55
+
+- id: pl-telescope-help-tags
+  editor: vim
+  keys: ":Telescope help_tags"
+  mode: command
+  scope: plugin:telescope
+  title: "Telescope help tags"
+  intents: ["search help", "find documentation", "help topics", "telescope help tags"]
+  tier: 3
+  popularity: 45
+
+- id: pl-telescope-oldfiles
+  editor: vim
+  keys: ":Telescope oldfiles"
+  mode: command
+  scope: plugin:telescope
+  title: "Telescope recent files"
+  intents: ["recent files", "file history", "reopen file", "telescope recent files"]
+  tier: 3
+  popularity: 45
+
+- id: pl-nvim-surround-add
+  editor: vim
+  keys: "ys{motion}{char}"
+  mode: normal
+  scope: plugin:nvim-surround
+  title: "Add surrounding"
+  intents: ["surround with quotes", "wrap in parentheses", "add brackets around", "wrap word"]
+  tier: 2
+  popularity: 65
+
+- id: pl-nvim-surround-delete
+  editor: vim
+  keys: "ds{char}"
+  mode: normal
+  scope: plugin:nvim-surround
+  title: "Delete surrounding"
+  intents: ["remove quotes", "delete surrounding brackets", "unwrap", "remove parentheses"]
+  tier: 2
+  popularity: 60
+
+- id: pl-nvim-surround-change
+  editor: vim
+  keys: "cs{old}{new}"
+  mode: normal
+  scope: plugin:nvim-surround
+  title: "Change surrounding"
+  intents: ["change quotes", "replace surrounding brackets", "swap quote style", "change wrapper"]
+  tier: 2
+  popularity: 60
+
+- id: pl-nvim-surround-line
+  editor: vim
+  keys: "yss{char}"
+  mode: normal
+  scope: plugin:nvim-surround
+  title: "Surround line"
+  intents: ["surround whole line", "wrap line in brackets", "quote entire line", "surround line"]
+  tier: 3
+  popularity: 40
+
+- id: pl-nvim-surround-visual
+  editor: vim
+  keys: "S{char}"
+  mode: visual
+  scope: plugin:nvim-surround
+  title: "Surround selection"
+  intents: ["surround selection", "wrap selected text", "add quotes around selection", "how to surround selection"]
+  tier: 3
+  popularity: 45
+
+- id: pl-fugitive-status
+  editor: vim
+  keys: ":G"
+  mode: command
+  scope: plugin:fugitive
+  title: "Git status (fugitive)"
+  intents: ["git status", "open git", "stage files", "git ui"]
+  tier: 2
+  popularity: 60
+
+- id: pl-fugitive-blame
+  editor: vim
+  keys: ":G blame"
+  mode: command
+  scope: plugin:fugitive
+  title: "Git blame (fugitive)"
+  intents: ["git blame", "who changed this line", "annotate file", "how to git blame"]
+  tier: 3
+  popularity: 45
+
+- id: pl-fugitive-diff
+  editor: vim
+  keys: ":Gvdiffsplit"
+  mode: command
+  scope: plugin:fugitive
+  title: "Git diff split (fugitive)"
+  intents: ["git diff", "compare with index", "show changes side by side", "git diff split"]
+  tier: 3
+  popularity: 40
+
+- id: pl-fugitive-write
+  editor: vim
+  keys: ":Gwrite"
+  mode: command
+  scope: plugin:fugitive
+  title: "Stage file (fugitive)"
+  intents: ["stage file", "git add file", "stage current file", "how to stage file"]
+  tier: 3
+  popularity: 35
+
+- id: pl-fugitive-commit
+  editor: vim
+  keys: ":G commit"
+  mode: command
+  scope: plugin:fugitive
+  title: "Git commit (fugitive)"
+  intents: ["commit changes", "git commit", "create commit", "how to git commit"]
+  tier: 3
+  popularity: 45
+
+- id: pl-undotree-toggle
+  editor: vim
+  keys: ":UndotreeToggle"
+  mode: command
+  scope: plugin:undotree
+  title: "Toggle undo tree"
+  intents: ["undo history", "undo tree", "view undo branches", "recover old change"]
+  tier: 2
+  popularity: 50
+
+- id: pl-nvim-tree-toggle
+  editor: vim
+  keys: ":NvimTreeToggle"
+  mode: command
+  scope: plugin:nvim-tree
+  title: "Toggle NvimTree"
+  intents: ["file explorer", "file tree", "sidebar", "toggle explorer"]
+  tier: 2
+  popularity: 55
+
+- id: pl-neo-tree-toggle
+  editor: vim
+  keys: ":Neotree toggle"
+  mode: command
+  scope: plugin:neo-tree
+  title: "Toggle Neo-tree"
+  intents: ["file explorer", "file tree", "sidebar", "browse files"]
+  tier: 2
+  popularity: 55
+
+- id: pl-oil-open
+  editor: vim
+  keys: ":Oil"
+  mode: command
+  scope: plugin:oil
+  title: "Open Oil directory buffer"
+  intents: ["browse directory", "edit filesystem", "file manager", "rename files in buffer"]
+  tier: 3
+  popularity: 45
+
+- id: pl-harpoon-add
+  editor: vim
+  keys: ":lua require(\"harpoon\"):list():add()"
+  mode: command
+  scope: plugin:harpoon
+  title: "Harpoon add file"
+  intents: ["mark file", "bookmark file", "pin file for quick access", "harpoon add file"]
+  tier: 3
+  popularity: 40
+
+- id: pl-mason-open
+  editor: vim
+  keys: ":Mason"
+  mode: command
+  scope: plugin:mason
+  title: "Open Mason"
+  intents: ["install language server", "install formatter", "manage lsp servers", "open mason"]
+  tier: 3
+  popularity: 45
+
+- id: pl-lazy-open
+  editor: vim
+  keys: ":Lazy"
+  mode: command
+  scope: plugin:lazy
+  title: "Open Lazy"
+  intents: ["plugin manager", "update plugins", "install plugins", "open lazy"]
+  tier: 3
+  popularity: 45
+
+- id: pl-trouble-diagnostics
+  editor: vim
+  keys: ":Trouble diagnostics toggle"
+  mode: command
+  scope: plugin:trouble
+  title: "Trouble diagnostics"
+  intents: ["show all errors", "problems panel", "diagnostics list", "trouble diagnostics"]
+  tier: 3
+  popularity: 45
+
+- id: pl-gitsigns-preview
+  editor: vim
+  keys: ":Gitsigns preview_hunk"
+  mode: command
+  scope: plugin:gitsigns
+  title: "Preview git hunk"
+  intents: ["preview change", "show diff of hunk", "see git change", "preview git hunk"]
+  tier: 3
+  popularity: 40
+
+- id: pl-gitsigns-blame
+  editor: vim
+  keys: ":Gitsigns blame_line"
+  mode: command
+  scope: plugin:gitsigns
+  title: "Blame line (gitsigns)"
+  intents: ["git blame", "who changed this line", "blame current line", "blame line"]
+  tier: 3
+  popularity: 40
