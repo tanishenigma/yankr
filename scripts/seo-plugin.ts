@@ -31,7 +31,7 @@ function loadEntries(root: string): ClientEntry[] {
   return (JSON.parse(readFileSync(resolve(root, "src/generated/index.json"), "utf8")) as { entries: ClientEntry[] }).entries;
 }
 
-const SCOPES: [string, string][] = [["vim", "Vim"], ["nvim", "Neovim"], ["lazyvim", "LazyVim"], ["plugin", "Plugins"]];
+const SCOPES: [string, string][] = [["vim", "Vim"], ["nvim", "Neovim"], ["lazyvim", "LazyVim"], ["plugin", "Plugins"], ["tmux", "tmux"], ["emacs", "Emacs"], ["shell", "Shell"], ["git", "Git"]];
 const MODES = ["normal", "insert", "visual", "operator", "command"];
 
 /** Static mirror of the markup src/manual.ts builds (manual.ts replaces it on load). */
@@ -39,7 +39,9 @@ function manualHtml(lessons: Lesson[], entries: ClientEntry[]): { main: string; 
   let main =
     `<header class="manual-head"><p class="eyebrow">yankr / learn</p>` +
     `<h1 class="manual-title">Vim: the 20% that does 80%</h1>` +
-    `<p class="manual-sub">Short lessons, then every command. Model first, keys second.</p></header>`;
+    `<nav class="manual-tools" aria-label="Manuals"><a href="/learn/" aria-current="page">Vim</a>` +
+    [["tmux", "tmux"], ["emacs", "Emacs"], ["shell", "Shell"], ["git", "Git"]].map(([id, n]) => `<a href="/learn/?tool=${id}">${n}</a>`).join("") +
+    `</nav><p class="manual-sub">Short lessons, then every command. Model first, keys second.</p></header>`;
   for (const l of lessons) {
     const body = l.html.replace(/<h1>([\s\S]*?)<\/h1>/, `<h2 class="lesson-title" id="${l.slug}-h">$1</h2>`);
     main += `<section class="lesson" id="${l.slug}" aria-labelledby="${l.slug}-h"><div class="lesson-num">${String(l.num).padStart(2, "0")}</div>${body}</section>`;
@@ -55,7 +57,7 @@ function manualHtml(lessons: Lesson[], entries: ClientEntry[]): { main: string; 
       if (!list.length) continue;
       main += `<div class="ref-group"><h4>${esc(mode)}</h4><table class="ref-table"><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody>`;
       for (const e of list) {
-        const human = humanKeys(e.keys);
+        const human = humanKeys(e.keys, e.editor);
         main += `<tr><td class="ref-keys"><code class="kbd">${esc(e.keys)}</code>${human !== e.keys ? `<span class="ref-human">${esc(human)}</span>` : ""}</td><td>${esc(e.title)}${scope === "plugin" ? `<span class="ref-plugin">${esc(e.scope.slice(7))}</span>` : ""}</td></tr>`;
       }
       main += `</tbody></table></div>`;
@@ -162,8 +164,8 @@ function popularHtml(entries: ClientEntry[]): string {
   const rows = tier1.map((e) => `<li><code>${esc(e.keys)}</code> ${esc(e.title)}</li>`).join("");
   return (
     `<noscript><p class="noscript">yankr needs JavaScript for live search. Browse the <a href="/learn/">Vim lessons</a> or the <a href="/learn/#reference">full Vim command reference</a> instead.</p></noscript>` +
-    `<details class="popular"><summary>Popular Vim keybinds</summary><section aria-labelledby="popular-h"><h2 id="popular-h" class="sr-only">Popular Vim keybinds</h2><ul>${rows}</ul>` +
-    `<p><a href="/learn/#reference">See all ${entries.length} Vim, Neovim and LazyVim keybinds</a></p></section></details>`
+    `<details class="popular"><summary>Popular keybinds</summary><section aria-labelledby="popular-h"><h2 id="popular-h" class="sr-only">Popular keybinds</h2><ul>${rows}</ul>` +
+    `<p><a href="/learn/#reference">See all ${entries.length} keybinds</a></p></section></details>`
   );
 }
 

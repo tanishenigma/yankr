@@ -16,7 +16,7 @@ export const PAGES: PageMeta[] = [
     file: "index.html",
     title: "yankr: Vim keybind search for Vim, Neovim, LazyVim",
     description:
-      "Search every Vim, Neovim and LazyVim keybind in plain English. Type what you want to do, get the exact shortcut, copy it, and learn it in seconds.",
+      "Search Vim, tmux, Emacs, shell and git shortcuts in plain English. Type what you want to do, get the exact shortcut, copy it, and learn it in seconds.",
   },
   {
     path: "/learn/",

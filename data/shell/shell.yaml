@@ -1,0 +1,181 @@
+# Terminal line editing (readline / zsh emacs mode) and job control.
+- id: shell-interrupt
+  editor: shell
+  keys: "C-c"
+  mode: prompt
+  scope: shell
+  title: "Stop running command"
+  intents: ["stop command", "kill process", "cancel running program"]
+  tier: 1
+  popularity: 85
+- id: shell-eof
+  editor: shell
+  keys: "C-d"
+  mode: prompt
+  scope: shell
+  title: "Exit shell (end of input)"
+  intents: ["exit terminal", "logout", "end of input"]
+  tier: 1
+  popularity: 70
+- id: shell-suspend
+  editor: shell
+  keys: "C-z"
+  mode: prompt
+  scope: shell
+  title: "Suspend job"
+  intents: ["suspend process", "pause program", "send to background"]
+  tier: 1
+  popularity: 62
+- id: shell-fg
+  editor: shell
+  keys: "fg"
+  mode: prompt
+  scope: shell
+  title: "Resume job in foreground"
+  intents: ["resume suspended job", "bring back to foreground"]
+  tier: 2
+  popularity: 48
+- id: shell-bg
+  editor: shell
+  keys: "bg"
+  mode: prompt
+  scope: shell
+  title: "Resume job in background"
+  intents: ["continue job in background", "resume in background"]
+  tier: 2
+  popularity: 35
+- id: shell-clear
+  editor: shell
+  keys: "C-l"
+  mode: prompt
+  scope: shell
+  title: "Clear screen"
+  intents: ["clear terminal", "clean screen"]
+  tier: 1
+  popularity: 72
+- id: shell-line-start
+  editor: shell
+  keys: "C-a"
+  mode: prompt
+  scope: shell
+  title: "Cursor to line start"
+  intents: ["start of line", "beginning of command"]
+  tier: 1
+  popularity: 70
+- id: shell-line-end
+  editor: shell
+  keys: "C-e"
+  mode: prompt
+  scope: shell
+  title: "Cursor to line end"
+  intents: ["end of line", "jump to end of command"]
+  tier: 1
+  popularity: 68
+- id: shell-word-back
+  editor: shell
+  keys: "M-b"
+  mode: prompt
+  scope: shell
+  title: "Back one word"
+  intents: ["previous word", "move cursor back a word"]
+  tier: 2
+  popularity: 45
+- id: shell-word-forward
+  editor: shell
+  keys: "M-f"
+  mode: prompt
+  scope: shell
+  title: "Forward one word"
+  intents: ["next word", "move cursor forward a word"]
+  tier: 2
+  popularity: 44
+- id: shell-kill-to-start
+  editor: shell
+  keys: "C-u"
+  mode: prompt
+  scope: shell
+  title: "Delete to line start (whole line in zsh)"
+  intents: ["delete whole command", "clear line", "erase input"]
+  tier: 1
+  popularity: 66
+- id: shell-kill-to-end
+  editor: shell
+  keys: "C-k"
+  mode: prompt
+  scope: shell
+  title: "Delete to line end"
+  intents: ["delete to end of line", "cut rest of command"]
+  tier: 2
+  popularity: 48
+- id: shell-kill-word-back
+  editor: shell
+  keys: "C-w"
+  mode: prompt
+  scope: shell
+  title: "Delete previous word"
+  intents: ["delete word", "remove last word"]
+  tier: 1
+  popularity: 62
+- id: shell-yank
+  editor: shell
+  keys: "C-y"
+  mode: prompt
+  scope: shell
+  title: "Paste deleted text"
+  intents: ["paste killed text", "restore deleted text"]
+  tier: 3
+  popularity: 28
+- id: shell-history-search
+  editor: shell
+  keys: "C-r"
+  mode: prompt
+  scope: shell
+  title: "Search command history"
+  intents: ["search history", "find previous command", "reverse search"]
+  tier: 1
+  popularity: 82
+- id: shell-prev-command
+  editor: shell
+  keys: "Up"
+  mode: prompt
+  scope: shell
+  title: "Previous command"
+  intents: ["last command", "previous history entry"]
+  tier: 1
+  popularity: 55
+- id: shell-repeat-last
+  editor: shell
+  keys: "!!"
+  mode: prompt
+  scope: shell
+  title: "Repeat last command"
+  intents: ["run last command again", "sudo previous command"]
+  tier: 2
+  popularity: 52
+- id: shell-last-arg
+  editor: shell
+  keys: "M-."
+  mode: prompt
+  scope: shell
+  title: "Insert last argument"
+  intents: ["reuse last argument", "previous command argument"]
+  tier: 2
+  popularity: 40
+- id: shell-complete
+  editor: shell
+  keys: "Tab"
+  mode: prompt
+  scope: shell
+  title: "Autocomplete"
+  intents: ["autocomplete", "complete file name"]
+  tier: 1
+  popularity: 54
+- id: shell-previous-dir
+  editor: shell
+  keys: "cd -"
+  mode: prompt
+  scope: shell
+  title: "Go to previous directory"
+  intents: ["previous folder", "switch back directory"]
+  tier: 2
+  popularity: 44

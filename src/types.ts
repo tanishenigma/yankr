@@ -44,6 +44,10 @@ export interface SearchIndex {
   phrases?: Record<string, number[]>;
 }
 
+/** The filter chip an entry belongs to: its editor, except that LazyVim and Neovim (with its plugins) have their own. */
+export const toolOf = (e: ClientEntry): string => 
+  e.scope === "lazyvim" ? "lazyvim" : e.scope === "nvim" || e.scope.startsWith("plugin:") ? "nvim" : e.editor;
+
 export interface SearchResult {
   idx: number;
   entry: ClientEntry;
@@ -54,5 +58,6 @@ export interface SearchOptions {
   editor?: string; // filter
   scopes?: string[]; // filter
   modes?: string[]; // filter
+  tools?: string[]; // filter, any of; see toolOf()
   limit?: number; // default 20
 }

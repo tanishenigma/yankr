@@ -154,3 +154,6 @@ code { font-family: var(--m-mono); font-size: .9em; color: var(--pink); }
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+.manual-tools{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.manual-tools a{font:12px var(--mono);padding:4px 10px;border-radius:999px;color:var(--subtext0);text-decoration:none;box-shadow:inset 0 0 0 1px var(--surface1)}
+.manual-tools a[aria-current]{color:var(--crust);background:var(--mauve);box-shadow:none}

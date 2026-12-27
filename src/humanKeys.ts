@@ -18,8 +18,14 @@ function bracket(inner: string): string {
 }
 
 /** Human-readable form of a vim key sequence. `:commands` are returned unchanged. */
-export function humanKeys(keys: string): string {
+export function humanKeys(keys: string, editor = "vim"): string {
   const s = keys.trim();
+  // Emacs, tmux and shell write chords as "C-x" / "M-x"; other tools are already readable.
+  if (editor === "emacs" || editor === "tmux" || editor === "shell") {
+    return s.replace(/(^| )((?:(?:C|M|S)-)+)(\S+)/g, (_, sp: string, mods: string, key: string) =>
+      sp + mods.split("-").filter(Boolean).map((m) => MODS[m.toLowerCase()] + "+").join("") + (key === "SPC" ? "Space" : key));
+  }
+  if (editor !== "vim") return s;
   if (s.startsWith(":")) return s;
   const out: string[] = [];
   for (let i = 0; i < s.length; ) {

@@ -31,8 +31,7 @@ function commands(): Cmd[] {
     { id: "nav-ref", group: "Navigate", title: "Full reference", hint: "/learn/#reference", run: go("/learn/#reference") },
     { id: "nav-practice", group: "Navigate", title: "Practice", hint: "/practice/", keywords: "playground", run: go("/practice/") },
     { id: "nav-type", group: "Navigate", title: "Typing speed test", hint: "/type/", keywords: "wpm", run: go("/type/") },
-    { id: "lazy", group: "Commands", title: "Toggle LazyVim filter", run: cmd("lazy") },
-    { id: "editor", group: "Commands", title: "Cycle editor", run: cmd("editor") },
+    { id: "all-tools", group: "Commands", title: "Clear tool filters", run: cmd("all-tools") },
     { id: "help", group: "Commands", title: "Help", hint: "?", run: cmd("help") },
     { id: "share", group: "Commands", title: "Copy link to this search", keywords: "share url", run: cmd("share") },
   ];

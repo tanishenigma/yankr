@@ -59,6 +59,22 @@ describe.skipIf(!index)("golden queries on generated index", () => {
       const top = s.search(q, { editor: "vim" }).slice(0, n).map((r) => r.entry.keys);
       expect(top.some((k) => keys.includes(k)), `got ${JSON.stringify(top)}`).toBe(true);
     });
+  const toolCases: [string, string, string][] = [
+    ["tmux", "split pane vertically", "C-b %"],
+    ["tmux", "detach", "C-b d"],
+    ["emacs", "save file", "C-x C-s"],
+    ["emacs", "C-x C-c", "C-x C-c"],
+    ["shell", "search history", "C-r"],
+    ["git", "undo last commit", "git reset --soft HEAD~1"],
+  ];
+  for (const [editor, q, keys] of toolCases)
+    it(`${editor}: "${q}" -> ${keys} in top 3`, () => {
+      expect(s.search(q, { editor }).slice(0, 3).map((r) => r.entry.keys)).toContain(keys);
+    });
+  it("tools filter matches any selected tool", () => {
+    const got = new Set(s.search("split", { tools: ["tmux", "emacs"], limit: 50 }).map((r) => r.entry.editor));
+    expect([...got].sort()).toEqual(["emacs", "tmux"]);
+  });
   it("10k queries mean < 0.2ms", () => {
     const qs = cases.map((c) => c[0]);
     for (let i = 0; i < 1000; i++) s.search(qs[i % qs.length]);

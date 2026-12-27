@@ -1,0 +1,289 @@
+# Everyday git commands.
+- id: git-init
+  editor: git
+  keys: "git init"
+  mode: shell
+  scope: git
+  title: "Create repository"
+  intents: ["new repository", "initialize git"]
+  tier: 2
+  popularity: 50
+- id: git-clone
+  editor: git
+  keys: "git clone <url>"
+  mode: shell
+  scope: git
+  title: "Clone repository"
+  intents: ["clone repo", "download repository"]
+  tier: 1
+  popularity: 70
+- id: git-status
+  editor: git
+  keys: "git status"
+  mode: shell
+  scope: git
+  title: "Show status"
+  intents: ["git status", "what changed", "show modified files"]
+  tier: 1
+  popularity: 85
+- id: git-diff
+  editor: git
+  keys: "git diff"
+  mode: shell
+  scope: git
+  title: "Show unstaged changes"
+  intents: ["show changes", "diff files"]
+  tier: 1
+  popularity: 72
+- id: git-diff-staged
+  editor: git
+  keys: "git diff --staged"
+  mode: shell
+  scope: git
+  title: "Show staged changes"
+  intents: ["diff staged", "review before commit"]
+  tier: 2
+  popularity: 52
+- id: git-add
+  editor: git
+  keys: "git add -A"
+  mode: shell
+  scope: git
+  title: "Stage everything"
+  intents: ["stage all files", "add changes"]
+  tier: 1
+  popularity: 78
+- id: git-add-patch
+  editor: git
+  keys: "git add -p"
+  mode: shell
+  scope: git
+  title: "Stage parts of files"
+  intents: ["stage hunks", "partial add"]
+  tier: 2
+  popularity: 46
+- id: git-commit
+  editor: git
+  keys: "git commit -m \"msg\""
+  mode: shell
+  scope: git
+  title: "Commit"
+  intents: ["commit changes", "save snapshot"]
+  tier: 1
+  popularity: 84
+- id: git-amend
+  editor: git
+  keys: "git commit --amend"
+  mode: shell
+  scope: git
+  title: "Amend last commit"
+  intents: ["edit last commit", "change commit message", "fix commit"]
+  tier: 1
+  popularity: 65
+- id: git-log
+  editor: git
+  keys: "git log --oneline --graph"
+  mode: shell
+  scope: git
+  title: "Compact history"
+  intents: ["show history", "commit log", "view commits"]
+  tier: 1
+  popularity: 65
+- id: git-blame
+  editor: git
+  keys: "git blame <file>"
+  mode: shell
+  scope: git
+  title: "Who changed each line"
+  intents: ["blame file", "who wrote this line"]
+  tier: 2
+  popularity: 42
+- id: git-switch
+  editor: git
+  keys: "git switch <branch>"
+  mode: shell
+  scope: git
+  title: "Switch branch"
+  intents: ["change branch", "checkout branch"]
+  tier: 1
+  popularity: 70
+- id: git-new-branch
+  editor: git
+  keys: "git switch -c <branch>"
+  mode: shell
+  scope: git
+  title: "Create and switch branch"
+  intents: ["new branch", "create branch"]
+  tier: 1
+  popularity: 72
+- id: git-list-branches
+  editor: git
+  keys: "git branch"
+  mode: shell
+  scope: git
+  title: "List branches"
+  intents: ["list branches", "show current branch"]
+  tier: 2
+  popularity: 50
+- id: git-delete-branch
+  editor: git
+  keys: "git branch -d <branch>"
+  mode: shell
+  scope: git
+  title: "Delete branch"
+  intents: ["delete branch", "remove merged branch"]
+  tier: 2
+  popularity: 46
+- id: git-merge
+  editor: git
+  keys: "git merge <branch>"
+  mode: shell
+  scope: git
+  title: "Merge branch"
+  intents: ["merge branch", "combine branches"]
+  tier: 1
+  popularity: 62
+- id: git-rebase
+  editor: git
+  keys: "git rebase <branch>"
+  mode: shell
+  scope: git
+  title: "Rebase onto branch"
+  intents: ["rebase branch", "replay commits"]
+  tier: 2
+  popularity: 52
+- id: git-rebase-interactive
+  editor: git
+  keys: "git rebase -i HEAD~3"
+  mode: shell
+  scope: git
+  title: "Interactive rebase"
+  intents: ["squash commits", "reorder commits", "edit history"]
+  tier: 2
+  popularity: 52
+- id: git-abort
+  editor: git
+  keys: "git rebase --abort"
+  mode: shell
+  scope: git
+  title: "Abort rebase"
+  intents: ["cancel rebase", "abort conflict"]
+  tier: 2
+  popularity: 40
+- id: git-cherry-pick
+  editor: git
+  keys: "git cherry-pick <commit>"
+  mode: shell
+  scope: git
+  title: "Copy a commit here"
+  intents: ["cherry pick", "apply single commit"]
+  tier: 2
+  popularity: 40
+- id: git-pull
+  editor: git
+  keys: "git pull"
+  mode: shell
+  scope: git
+  title: "Fetch and merge"
+  intents: ["pull changes", "update from remote"]
+  tier: 1
+  popularity: 74
+- id: git-fetch
+  editor: git
+  keys: "git fetch"
+  mode: shell
+  scope: git
+  title: "Download without merging"
+  intents: ["fetch remote", "check for updates"]
+  tier: 2
+  popularity: 45
+- id: git-push
+  editor: git
+  keys: "git push"
+  mode: shell
+  scope: git
+  title: "Push commits"
+  intents: ["push changes", "upload commits"]
+  tier: 1
+  popularity: 76
+- id: git-push-upstream
+  editor: git
+  keys: "git push -u origin HEAD"
+  mode: shell
+  scope: git
+  title: "Push new branch"
+  intents: ["publish branch", "set upstream"]
+  tier: 2
+  popularity: 48
+- id: git-force-push
+  editor: git
+  keys: "git push --force-with-lease"
+  mode: shell
+  scope: git
+  title: "Safer force push"
+  intents: ["force push", "overwrite remote branch"]
+  tier: 2
+  popularity: 40
+- id: git-stash
+  editor: git
+  keys: "git stash"
+  mode: shell
+  scope: git
+  title: "Stash changes"
+  intents: ["stash changes", "save work temporarily", "shelve"]
+  tier: 1
+  popularity: 64
+- id: git-stash-pop
+  editor: git
+  keys: "git stash pop"
+  mode: shell
+  scope: git
+  title: "Restore stash"
+  intents: ["unstash", "apply stash", "get stashed changes back"]
+  tier: 1
+  popularity: 58
+- id: git-unstage
+  editor: git
+  keys: "git restore --staged <file>"
+  mode: shell
+  scope: git
+  title: "Unstage file"
+  intents: ["unstage file", "remove from staging"]
+  tier: 1
+  popularity: 60
+- id: git-restore
+  editor: git
+  keys: "git restore <file>"
+  mode: shell
+  scope: git
+  title: "Discard file changes (cannot be undone)"
+  intents: ["discard changes", "revert file", "undo edits"]
+  tier: 1
+  popularity: 60
+- id: git-undo-commit
+  editor: git
+  keys: "git reset --soft HEAD~1"
+  mode: shell
+  scope: git
+  title: "Undo last commit, keep changes"
+  intents: ["undo last commit", "uncommit"]
+  tier: 1
+  popularity: 68
+- id: git-revert
+  editor: git
+  keys: "git revert <commit>"
+  mode: shell
+  scope: git
+  title: "Revert with a new commit"
+  intents: ["revert commit", "undo pushed commit"]
+  tier: 2
+  popularity: 46
+- id: git-reflog
+  editor: git
+  keys: "git reflog"
+  mode: shell
+  scope: git
+  title: "History of HEAD"
+  intents: ["recover lost commit", "find deleted branch"]
+  tier: 2
+  popularity: 36

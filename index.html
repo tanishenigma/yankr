@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>yankr</title>
-<meta name="description" content="yankr: instant keybind search for Vim, Neovim and LazyVim.">
+<meta name="description" content="yankr: instant shortcut search for Vim, tmux, Emacs, shell and git.">
 <script>try{var t=localStorage.getItem("yankr:theme");if(t){t=t=="dark"?"catppuccin-mocha":t=="light"?"catppuccin-latte":t;document.documentElement.dataset.theme=t}}catch(e){}</script>
 <link rel="stylesheet" href="/src/styles.css">
 <link rel="stylesheet" href="/src/themes.css">
@@ -17,8 +17,8 @@
   <feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
 </svg>
 <main class="stage">
-  <h1 class="sr-only">yankr: search Vim, Neovim and LazyVim keybinds</h1>
-  <div class="wordmark">yankr<span class="dim"> // vim keybind search</span></div>
+  <h1 class="sr-only">yankr: search Vim, tmux, Emacs, shell and git shortcuts</h1>
+  <div class="wordmark">yankr<span class="dim"> // keybind search</span></div>
   <div class="panel" id="panel">
     <div class="bar">
       <span class="prompt" aria-hidden="true">❯</span>
@@ -28,11 +28,8 @@
           aria-controls="results" aria-autocomplete="list">
         <span class="ph" id="ph" aria-hidden="true"><span id="phText"></span><span class="caret"></span></span>
       </div>
-      <div class="chips">
-        <button class="chip" id="chipEditor" type="button" data-mnemonic="e" data-tip="Editor filter" data-tip-body="Choose which editor's keybinds to search. Press e to cycle through them. Only Vim is available for now; Emacs and others will appear here later.">all</button>
-        <button class="chip" id="chipLazy" type="button" data-mnemonic="l" aria-pressed="false" data-tip="LazyVim only" data-tip-body="Show only LazyVim's default keybinds, which use Space as the leader key. Turn it off to also see plain Vim, Neovim and plugin keybinds. Press l to toggle.">lazyvim</button>
-      </div>
     </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by tool (pick any number)"></div>
     <div class="drop" id="drop">
       <div class="drop-in">
         <div class="list-wrap">
@@ -48,6 +45,12 @@
     <button type="button" data-mnemonic="t" id="hintTheme" data-tip="Colorscheme" data-tip-body="Pick from 35+ light and dark themes with a live preview. Esc cancels, Enter keeps your choice. Press t."><kbd>t</kbd> theme</button>
     <button type="button" id="hintPalette" data-tip="Command menu" data-tip-body="Jump to any page, switch theme, or try a Vim command in the practice playground. Press Cmd+K or Ctrl+K, or type : anywhere."><kbd>⌘K</kbd> commands</button>
     <button type="button" id="hintHelp" data-tip="Keys and notation" data-tip-body="How to read keybinds like &lt;leader&gt; and &lt;C-f&gt;, plus every shortcut on this page. Press ?."><kbd>?</kbd> keys</button>
+  </nav>
+  <nav class="cards" aria-label="Pages">
+    <a class="card" href="/learn/"><b>Manual</b><span>Short lessons for Vim, tmux, Emacs, shell and git.</span></a>
+    <a class="card" href="/practice/"><b>Practice</b><span>Drills in a real Vim editor, with keystroke pars.</span></a>
+    <a class="card" href="/type/"><b>Typing test</b><span>English, code or keybinds. Track your WPM.</span></a>
+    <a class="card" href="/learn/#reference"><b>All shortcuts</b><span>Every command for every tool, filterable.</span></a>
   </nav>
   <!--seo:popular-->
 </main>
@@ -80,7 +83,8 @@
         <dt><kbd>⏎</kbd></dt><dd>Copy the selected keybind.</dd>
         <dt><kbd>⇧⏎</kbd></dt><dd>Open its lesson, or the full command list.</dd>
         <dt><kbd>⌘K</kbd> <kbd>:</kbd></dt><dd>Command menu: pages, themes, practice.</dd>
-        <dt><kbd>m</kbd> <kbd>t</kbd> <kbd>l</kbd> <kbd>e</kbd></dt><dd>Type one letter and press Tab to run it: manual, theme, LazyVim filter, editor. After Esc, the letter alone works.</dd>
+        <dt><kbd>m</kbd> <kbd>t</kbd></dt><dd>Type one letter and press Tab to run it: manual, theme. After Esc, the letter alone works.</dd>
+        <dt><kbd>Alt</kbd> <kbd>1</kbd>–<kbd>7</kbd></dt><dd>Toggle a tool filter. Pick as many as you like. Alt+0 shows all.</dd>
         <dt><kbd>⌫</kbd></dt><dd>Go back to the previous page.</dd>
         <dt><kbd>?</kbd></dt><dd>Open this help (empty search box).</dd>
         <dt><kbd>esc</kbd></dt><dd>Close, clear, then leave the box.</dd>

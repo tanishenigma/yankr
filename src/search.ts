@@ -1,4 +1,4 @@
-import type { SearchIndex, SearchOptions, SearchResult } from "./types";
+import { toolOf, type SearchIndex, type SearchOptions, type SearchResult } from "./types";
 import { normalizeKeys, tokenize, trigrams } from "./tokenize";
 
 /** Rebuild derivable index parts that the build strips to keep the bundle small. */
@@ -173,6 +173,7 @@ export function createSearcher(index: SearchIndex) {
     if (o.editor && e.editor !== o.editor) return false;
     if (o.scopes && o.scopes.length && !o.scopes.includes(e.scope)) return false;
     if (o.modes && o.modes.length && !o.modes.includes(e.mode)) return false;
+    if (o.tools && o.tools.length && !o.tools.includes(toolOf(e))) return false;
     return true;
   }
 

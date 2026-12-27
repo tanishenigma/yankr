@@ -1,7 +1,7 @@
 import "./styles.css";
 import index from "./generated/index.json";
 import { createSearcher } from "./search";
-import type { SearchIndex, SearchOptions } from "./types";
+import { toolOf, type SearchIndex, type SearchOptions } from "./types";
 import { ResultsView, toast, typewriter } from "./ui";
 import { registerMnemonics, pulse } from "./mnemonics";
 import { initTheme } from "./themes";
@@ -19,19 +19,20 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const input = $<HTMLInputElement>("q");
 const field = input.parentElement as HTMLElement;
 const toastEl = $("toast");
-const chipEditor = $<HTMLButtonElement>("chipEditor");
-const chipLazy = $<HTMLButtonElement>("chipLazy");
+const filtersEl = $("filters");
+const cards = document.querySelector<HTMLElement>(".cards")!;
 
 const store = {
   get(k: string): string | null { try { return localStorage.getItem("yankr:" + k); } catch { return null; } },
   set(k: string, v: string): void { try { localStorage.setItem("yankr:" + k, v); } catch { /* ignore */ } },
 };
 
-// editors are data-driven
-const editors = ["all", ...Array.from(new Set(idx.entries.map((e) => e.editor))).sort()];
-let editor = store.get("editor") ?? "all";
-if (!editors.includes(editor)) editor = "all";
-let lazy = store.get("lazy") === "1";
+// Filter chips are data-driven; this only fixes their order. Nothing selected means all.
+const ORDER = ["vim", "nvim", "lazyvim", "tmux", "emacs", "shell", "git"];
+const LABELS: Record<string, string> = { lazyvim: "LazyVim", vim: "vi / Vim", nvim: "Neovim", emacs: "Emacs", shell: "Shell", git: "Git" };
+const present = new Set(idx.entries.map(toolOf));
+const tools = [...ORDER.filter((t) => present.has(t)), ...[...present].filter((t) => !ORDER.includes(t)).sort()];
+const selected = new Set((store.get("tools") ?? "").split(",").filter((t) => tools.includes(t)));
 
 const view = new ResultsView(
   $<HTMLUListElement>("results"), input, $("drop"), $("empty"), $("pill"),
@@ -39,16 +40,14 @@ const view = new ResultsView(
 );
 
 function opts(): SearchOptions {
-  const o: SearchOptions = { limit: 20 };
-  if (editor !== "all") o.editor = editor;
-  if (lazy) o.scopes = ["lazyvim"];
-  return o;
+  return { limit: 20, tools: [...selected] };
 }
 
 function run(): void {
   const q = input.value;
   const has = q.trim().length > 0;
   field.classList.toggle("has", q.length > 0);
+  cards.hidden = has;
   view.render(has ? searcher.search(q, opts()) : [], has);
   markHot(q.trim().toLowerCase());
 }
@@ -83,31 +82,31 @@ function copy(): void {
   else done();
 }
 
-function paintChips(): void {
-  setChipText(chipEditor, editor);
-  chipLazy.setAttribute("aria-pressed", String(lazy));
+function chip(label: string, tool: string | null, n: number): HTMLButtonElement {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip";
+  b.textContent = label;
+  b.title = `Alt+${n}`;
+  b.dataset.tool = tool ?? "";
+  b.addEventListener("mousedown", (e) => e.preventDefault()); // keep typing in the search box
+  b.addEventListener("click", () => toggleTool(tool));
+  return b;
 }
-function setChipText(b: HTMLElement, text: string): void {
-  // keep mnemonic decoration: leading mnemonic letter span + rest
-  const k = b.dataset.mnemonic || "";
-  b.textContent = "";
-  const i = text.toLowerCase().indexOf(k);
-  if (i < 0) { b.textContent = text; return; }
-  const mn = document.createElement("span");
-  mn.className = "mn";
-  mn.textContent = text[i];
-  b.append(text.slice(0, i), mn, text.slice(i + 1));
+filtersEl.append(chip("All", null, 0), ...tools.map((t, i) => chip(LABELS[t] ?? t, t, i + 1)));
+
+function paintChips(): void {
+  for (const b of filtersEl.querySelectorAll<HTMLButtonElement>(".chip")) {
+    const t = b.dataset.tool!;
+    b.setAttribute("aria-pressed", String(t ? selected.has(t) : selected.size === 0));
+  }
 }
 
-function cycleEditor(): void {
-  editor = editors[(editors.indexOf(editor) + 1) % editors.length];
-  store.set("editor", editor);
-  paintChips();
-  run();
-}
-function toggleLazy(): void {
-  lazy = !lazy;
-  store.set("lazy", lazy ? "1" : "0");
+/** null clears the filter. */
+function toggleTool(tool: string | null): void {
+  if (tool === null) selected.clear();
+  else if (!selected.delete(tool)) selected.add(tool);
+  store.set("tools", [...selected].join(","));
   paintChips();
   run();
 }
@@ -116,7 +115,8 @@ function themePicker(): void { openPalette("colorscheme "); }
 // Shift+Enter: open the selected command's lesson, or the full reference.
 function learn(): void {
   const r = view.current();
-  location.href = "/learn/#" + (r?.entry.lesson ?? "reference");
+  const tool = r && r.entry.editor !== "vim" ? "?tool=" + r.entry.editor : "";
+  location.href = "/learn/" + tool + "#" + (r?.entry.lesson ?? (tool ? "" : "reference"));
 }
 
 const help = $<HTMLDialogElement>("help");
@@ -128,16 +128,12 @@ help.addEventListener("close", () => input.focus());
 help.addEventListener("click", (e) => { if (e.target === help) help.close(); });
 $("hintHelp").addEventListener("click", toggleHelp);
 
-chipEditor.addEventListener("click", cycleEditor);
-chipLazy.addEventListener("click", toggleLazy);
 $("hintTheme").addEventListener("click", themePicker);
 $("hintPalette").addEventListener("click", () => openPalette());
 
 const actions: Record<string, () => void> = {
   m: () => { location.href = "/learn/"; },
   t: themePicker,
-  l: toggleLazy,
-  e: cycleEditor,
   c: copy,
 };
 
@@ -178,10 +174,19 @@ window.addEventListener("keydown", (e) => {
 // palette commands are page-agnostic events
 window.addEventListener("yankr:cmd", (e) => {
   const id = (e as CustomEvent<{ id: string }>).detail?.id;
-  if (id === "lazy") toggleLazy();
-  else if (id === "editor") cycleEditor();
+  if (id === "all-tools") toggleTool(null);
   else if (id === "help") toggleHelp();
   else if (id === "share") shareLink();
+});
+
+// Alt+1..9 toggles a filter, Alt+0 shows all. e.code, because Option+digit types symbols on macOS.
+window.addEventListener("keydown", (e) => {
+  const m = e.altKey && !e.ctrlKey && !e.metaKey ? /^Digit(\d)$/.exec(e.code) : null;
+  if (!m || help.open) return;
+  const n = Number(m[1]);
+  if (n > tools.length) return;
+  e.preventDefault();
+  toggleTool(n ? tools[n - 1] : null);
 });
 
 registerMnemonics(actions, {
@@ -190,7 +195,7 @@ registerMnemonics(actions, {
 });
 
 paintChips();
-typewriter($("phText"), ["undo…", "delete line…", "find file…", "save and quit…"]);
+typewriter($("phText"), ["undo…", "delete line…", "split pane…", "undo last commit…", "save and quit…"]);
 
 const q0 = new URLSearchParams(location.search).get("q");
 if (q0) { input.value = q0; history.replaceState(null, "", location.pathname); }

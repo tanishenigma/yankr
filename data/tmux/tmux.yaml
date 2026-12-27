@@ -1,0 +1,280 @@
+# tmux with the default prefix C-b.
+- id: tmux-new-session
+  editor: tmux
+  keys: "tmux new -s name"
+  mode: shell
+  scope: tmux
+  title: "New named session"
+  intents: ["new tmux session", "create session", "start tmux"]
+  tier: 1
+  popularity: 80
+- id: tmux-list-sessions
+  editor: tmux
+  keys: "tmux ls"
+  mode: shell
+  scope: tmux
+  title: "List sessions"
+  intents: ["list tmux sessions", "show running sessions"]
+  tier: 1
+  popularity: 72
+- id: tmux-attach
+  editor: tmux
+  keys: "tmux attach -t name"
+  mode: shell
+  scope: tmux
+  title: "Attach to session"
+  intents: ["attach session", "reconnect to session", "resume tmux"]
+  tier: 1
+  popularity: 80
+- id: tmux-kill-session
+  editor: tmux
+  keys: "tmux kill-session -t name"
+  mode: shell
+  scope: tmux
+  title: "Kill session"
+  intents: ["kill tmux session", "delete session", "close session"]
+  tier: 2
+  popularity: 55
+- id: tmux-detach
+  editor: tmux
+  keys: "C-b d"
+  mode: prefix
+  scope: tmux
+  title: "Detach from session"
+  intents: ["detach session", "leave tmux running", "exit tmux without closing"]
+  tier: 1
+  popularity: 85
+- id: tmux-choose-session
+  editor: tmux
+  keys: "C-b s"
+  mode: prefix
+  scope: tmux
+  title: "Switch session"
+  intents: ["switch session", "pick session", "session list"]
+  tier: 2
+  popularity: 60
+- id: tmux-rename-session
+  editor: tmux
+  keys: "C-b $"
+  mode: prefix
+  scope: tmux
+  title: "Rename session"
+  intents: ["rename session", "change session name"]
+  tier: 2
+  popularity: 45
+- id: tmux-new-window
+  editor: tmux
+  keys: "C-b c"
+  mode: prefix
+  scope: tmux
+  title: "New window"
+  intents: ["new tmux window", "create window", "new tab"]
+  tier: 1
+  popularity: 80
+- id: tmux-next-window
+  editor: tmux
+  keys: "C-b n"
+  mode: prefix
+  scope: tmux
+  title: "Next window"
+  intents: ["next window", "next tab"]
+  tier: 1
+  popularity: 70
+- id: tmux-prev-window
+  editor: tmux
+  keys: "C-b p"
+  mode: prefix
+  scope: tmux
+  title: "Previous window"
+  intents: ["previous window", "previous tab"]
+  tier: 1
+  popularity: 62
+- id: tmux-select-window
+  editor: tmux
+  keys: "C-b 0"
+  mode: prefix
+  scope: tmux
+  title: "Go to window by number"
+  intents: ["switch to window number", "jump to window", "go to tab number"]
+  tier: 2
+  popularity: 55
+- id: tmux-list-windows
+  editor: tmux
+  keys: "C-b w"
+  mode: prefix
+  scope: tmux
+  title: "List windows"
+  intents: ["list windows", "choose window", "window picker"]
+  tier: 2
+  popularity: 52
+- id: tmux-rename-window
+  editor: tmux
+  keys: "C-b ,"
+  mode: prefix
+  scope: tmux
+  title: "Rename window"
+  intents: ["rename window", "rename tab"]
+  tier: 2
+  popularity: 52
+- id: tmux-kill-window
+  editor: tmux
+  keys: "C-b &"
+  mode: prefix
+  scope: tmux
+  title: "Close window"
+  intents: ["kill window", "close tab", "close window"]
+  tier: 2
+  popularity: 50
+- id: tmux-split-vertical
+  editor: tmux
+  keys: "C-b %"
+  mode: prefix
+  scope: tmux
+  title: "Split pane left and right"
+  intents: ["split pane vertically", "split side by side", "new pane right"]
+  tier: 1
+  popularity: 82
+- id: tmux-split-horizontal
+  editor: tmux
+  keys: "C-b \""
+  mode: prefix
+  scope: tmux
+  title: "Split pane top and bottom"
+  intents: ["split pane horizontally", "new pane below", "split down"]
+  tier: 1
+  popularity: 80
+- id: tmux-move-pane
+  editor: tmux
+  keys: "C-b Up"
+  mode: prefix
+  scope: tmux
+  title: "Move to another pane (any arrow)"
+  intents: ["switch pane", "move between panes", "focus pane"]
+  tier: 1
+  popularity: 78
+- id: tmux-cycle-pane
+  editor: tmux
+  keys: "C-b o"
+  mode: prefix
+  scope: tmux
+  title: "Cycle to next pane"
+  intents: ["next pane", "cycle panes"]
+  tier: 2
+  popularity: 50
+- id: tmux-zoom-pane
+  editor: tmux
+  keys: "C-b z"
+  mode: prefix
+  scope: tmux
+  title: "Zoom or unzoom pane"
+  intents: ["zoom pane", "maximize pane", "fullscreen pane"]
+  tier: 1
+  popularity: 70
+- id: tmux-kill-pane
+  editor: tmux
+  keys: "C-b x"
+  mode: prefix
+  scope: tmux
+  title: "Close pane"
+  intents: ["kill pane", "close pane", "delete split"]
+  tier: 1
+  popularity: 68
+- id: tmux-pane-numbers
+  editor: tmux
+  keys: "C-b q"
+  mode: prefix
+  scope: tmux
+  title: "Show pane numbers"
+  intents: ["show pane numbers", "jump to pane number"]
+  tier: 3
+  popularity: 30
+- id: tmux-break-pane
+  editor: tmux
+  keys: "C-b !"
+  mode: prefix
+  scope: tmux
+  title: "Move pane to new window"
+  intents: ["break pane into window", "pane to tab"]
+  tier: 3
+  popularity: 28
+- id: tmux-swap-pane
+  editor: tmux
+  keys: "C-b {"
+  mode: prefix
+  scope: tmux
+  title: "Swap pane with previous"
+  intents: ["swap panes", "move pane left"]
+  tier: 3
+  popularity: 25
+- id: tmux-resize-pane
+  editor: tmux
+  keys: "C-b C-Up"
+  mode: prefix
+  scope: tmux
+  title: "Resize pane (any arrow)"
+  intents: ["resize pane", "make pane bigger", "grow split"]
+  tier: 2
+  popularity: 45
+- id: tmux-next-layout
+  editor: tmux
+  keys: "C-b Space"
+  mode: prefix
+  scope: tmux
+  title: "Next pane layout"
+  intents: ["change layout", "rearrange panes"]
+  tier: 3
+  popularity: 28
+- id: tmux-copy-mode
+  editor: tmux
+  keys: "C-b ["
+  mode: prefix
+  scope: tmux
+  title: "Enter copy mode (scrollback)"
+  intents: ["scroll up in tmux", "copy mode", "view scrollback"]
+  tier: 1
+  popularity: 75
+- id: tmux-paste-buffer
+  editor: tmux
+  keys: "C-b ]"
+  mode: prefix
+  scope: tmux
+  title: "Paste tmux buffer"
+  intents: ["paste in tmux", "paste copied text"]
+  tier: 2
+  popularity: 40
+- id: tmux-copy-quit
+  editor: tmux
+  keys: "q"
+  mode: copy
+  scope: tmux
+  title: "Leave copy mode"
+  intents: ["exit copy mode", "stop scrolling"]
+  tier: 2
+  popularity: 42
+- id: tmux-command-prompt
+  editor: tmux
+  keys: "C-b :"
+  mode: prefix
+  scope: tmux
+  title: "Command prompt"
+  intents: ["tmux command prompt", "run tmux command"]
+  tier: 2
+  popularity: 40
+- id: tmux-list-keys
+  editor: tmux
+  keys: "C-b ?"
+  mode: prefix
+  scope: tmux
+  title: "List all key bindings"
+  intents: ["show tmux shortcuts", "tmux help"]
+  tier: 2
+  popularity: 42
+- id: tmux-reload-config
+  editor: tmux
+  keys: "tmux source-file ~/.tmux.conf"
+  mode: shell
+  scope: tmux
+  title: "Reload config"
+  intents: ["reload tmux config", "apply tmux settings"]
+  tier: 2
+  popularity: 40

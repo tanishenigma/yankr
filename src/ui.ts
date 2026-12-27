@@ -81,7 +81,7 @@ export class ResultsView {
       r.keys.textContent = e.keys;
       r.title.textContent = e.title;
       // human form ("Space f f", "Ctrl+f") helps people who don't read vim notation yet
-      const h = humanKeys(e.keys);
+      const h = humanKeys(e.keys, e.editor);
       r.sub.textContent = (h !== e.keys ? h + " · " : "") + (e.example ?? e.scope);
       const m = e.mode.toLowerCase();
       r.mode.textContent = m.toUpperCase();
@@ -182,9 +182,9 @@ export function typewriter(node: HTMLElement, words: string[]): () => void {
     const word = words[w];
     c += del ? -1 : 1;
     node.textContent = word.slice(0, c);
-    let wait = del ? 35 : 75;
-    if (!del && c === word.length) { del = true; wait = 1400; }
-    else if (del && c === 0) { del = false; w = (w + 1) % words.length; wait = 300; }
+    let wait = del ? 70 : 160;
+    if (!del && c === word.length) { del = true; wait = 2600; }
+    else if (del && c === 0) { del = false; w = (w + 1) % words.length; wait = 600; }
     t = window.setTimeout(tick, wait);
   };
   tick();

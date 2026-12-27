@@ -1,0 +1,442 @@
+# Default GNU Emacs bindings.
+- id: emacs-save
+  editor: emacs
+  keys: "C-x C-s"
+  mode: global
+  scope: emacs
+  title: "Save file"
+  intents: ["save file", "write buffer"]
+  tier: 1
+  popularity: 85
+- id: emacs-find-file
+  editor: emacs
+  keys: "C-x C-f"
+  mode: global
+  scope: emacs
+  title: "Open file"
+  intents: ["open file", "find file", "visit file"]
+  tier: 1
+  popularity: 85
+- id: emacs-save-as
+  editor: emacs
+  keys: "C-x C-w"
+  mode: global
+  scope: emacs
+  title: "Save as"
+  intents: ["save as", "write to another file"]
+  tier: 2
+  popularity: 45
+- id: emacs-quit
+  editor: emacs
+  keys: "C-x C-c"
+  mode: global
+  scope: emacs
+  title: "Quit Emacs"
+  intents: ["quit emacs", "exit editor", "close emacs"]
+  tier: 1
+  popularity: 82
+- id: emacs-cancel
+  editor: emacs
+  keys: "C-g"
+  mode: global
+  scope: emacs
+  title: "Cancel current command"
+  intents: ["cancel command", "abort", "escape"]
+  tier: 1
+  popularity: 80
+- id: emacs-command
+  editor: emacs
+  keys: "M-x"
+  mode: global
+  scope: emacs
+  title: "Run command by name"
+  intents: ["run command", "command palette", "execute command"]
+  tier: 1
+  popularity: 80
+- id: emacs-undo
+  editor: emacs
+  keys: "C-/"
+  mode: global
+  scope: emacs
+  title: "Undo"
+  intents: ["undo", "revert change", "oops"]
+  tier: 1
+  popularity: 80
+- id: emacs-redo
+  editor: emacs
+  keys: "C-M-_"
+  mode: global
+  scope: emacs
+  title: "Redo (Emacs 28+)"
+  intents: ["redo", "reapply change"]
+  tier: 2
+  popularity: 45
+- id: emacs-line-start
+  editor: emacs
+  keys: "C-a"
+  mode: global
+  scope: emacs
+  title: "Start of line"
+  intents: ["start of line", "beginning of line"]
+  tier: 1
+  popularity: 70
+- id: emacs-line-end
+  editor: emacs
+  keys: "C-e"
+  mode: global
+  scope: emacs
+  title: "End of line"
+  intents: ["end of line", "jump to line end"]
+  tier: 1
+  popularity: 70
+- id: emacs-next-line
+  editor: emacs
+  keys: "C-n"
+  mode: global
+  scope: emacs
+  title: "Next line"
+  intents: ["move down", "next line"]
+  tier: 1
+  popularity: 60
+- id: emacs-prev-line
+  editor: emacs
+  keys: "C-p"
+  mode: global
+  scope: emacs
+  title: "Previous line"
+  intents: ["move up", "previous line"]
+  tier: 1
+  popularity: 58
+- id: emacs-forward-char
+  editor: emacs
+  keys: "C-f"
+  mode: global
+  scope: emacs
+  title: "Forward one character"
+  intents: ["move right", "next character"]
+  tier: 2
+  popularity: 45
+- id: emacs-backward-char
+  editor: emacs
+  keys: "C-b"
+  mode: global
+  scope: emacs
+  title: "Back one character"
+  intents: ["move left", "previous character"]
+  tier: 2
+  popularity: 45
+- id: emacs-forward-word
+  editor: emacs
+  keys: "M-f"
+  mode: global
+  scope: emacs
+  title: "Forward one word"
+  intents: ["next word", "move forward word"]
+  tier: 1
+  popularity: 62
+- id: emacs-backward-word
+  editor: emacs
+  keys: "M-b"
+  mode: global
+  scope: emacs
+  title: "Back one word"
+  intents: ["previous word", "move back word"]
+  tier: 1
+  popularity: 60
+- id: emacs-buffer-start
+  editor: emacs
+  keys: "M-<"
+  mode: global
+  scope: emacs
+  title: "Start of buffer"
+  intents: ["go to top", "beginning of file"]
+  tier: 2
+  popularity: 55
+- id: emacs-buffer-end
+  editor: emacs
+  keys: "M->"
+  mode: global
+  scope: emacs
+  title: "End of buffer"
+  intents: ["go to bottom", "end of file"]
+  tier: 2
+  popularity: 55
+- id: emacs-goto-line
+  editor: emacs
+  keys: "M-g g"
+  mode: global
+  scope: emacs
+  title: "Go to line number"
+  intents: ["go to line", "jump to line number"]
+  tier: 2
+  popularity: 52
+- id: emacs-scroll-down
+  editor: emacs
+  keys: "C-v"
+  mode: global
+  scope: emacs
+  title: "Page down"
+  intents: ["page down", "scroll down"]
+  tier: 2
+  popularity: 45
+- id: emacs-scroll-up
+  editor: emacs
+  keys: "M-v"
+  mode: global
+  scope: emacs
+  title: "Page up"
+  intents: ["page up", "scroll up"]
+  tier: 2
+  popularity: 43
+- id: emacs-recenter
+  editor: emacs
+  keys: "C-l"
+  mode: global
+  scope: emacs
+  title: "Center cursor on screen"
+  intents: ["center screen", "recenter view"]
+  tier: 3
+  popularity: 30
+- id: emacs-mark
+  editor: emacs
+  keys: "C-SPC"
+  mode: global
+  scope: emacs
+  title: "Start selection (set mark)"
+  intents: ["start selecting text", "set mark", "visual selection"]
+  tier: 1
+  popularity: 68
+- id: emacs-select-all
+  editor: emacs
+  keys: "C-x h"
+  mode: global
+  scope: emacs
+  title: "Select whole buffer"
+  intents: ["select all", "mark whole file"]
+  tier: 2
+  popularity: 48
+- id: emacs-copy
+  editor: emacs
+  keys: "M-w"
+  mode: global
+  scope: emacs
+  title: "Copy region"
+  intents: ["copy selection", "yank to clipboard"]
+  tier: 1
+  popularity: 72
+- id: emacs-cut
+  editor: emacs
+  keys: "C-w"
+  mode: global
+  scope: emacs
+  title: "Cut region"
+  intents: ["cut selection", "kill region"]
+  tier: 1
+  popularity: 70
+- id: emacs-paste
+  editor: emacs
+  keys: "C-y"
+  mode: global
+  scope: emacs
+  title: "Paste (yank)"
+  intents: ["paste", "yank killed text"]
+  tier: 1
+  popularity: 75
+- id: emacs-paste-older
+  editor: emacs
+  keys: "M-y"
+  mode: global
+  scope: emacs
+  title: "Cycle older pastes"
+  intents: ["paste previous copy", "clipboard history"]
+  tier: 2
+  popularity: 38
+- id: emacs-kill-line
+  editor: emacs
+  keys: "C-k"
+  mode: global
+  scope: emacs
+  title: "Kill to end of line"
+  intents: ["delete to end of line", "cut rest of line"]
+  tier: 1
+  popularity: 68
+- id: emacs-kill-whole-line
+  editor: emacs
+  keys: "C-S-Backspace"
+  mode: global
+  scope: emacs
+  title: "Kill whole line"
+  intents: ["delete line", "remove whole line"]
+  tier: 2
+  popularity: 50
+- id: emacs-kill-word
+  editor: emacs
+  keys: "M-d"
+  mode: global
+  scope: emacs
+  title: "Delete word forward"
+  intents: ["delete word", "kill next word"]
+  tier: 2
+  popularity: 48
+- id: emacs-delete-char
+  editor: emacs
+  keys: "C-d"
+  mode: global
+  scope: emacs
+  title: "Delete character"
+  intents: ["delete character", "remove next letter"]
+  tier: 2
+  popularity: 42
+- id: emacs-search
+  editor: emacs
+  keys: "C-s"
+  mode: global
+  scope: emacs
+  title: "Search forward"
+  intents: ["search", "find text", "incremental search"]
+  tier: 1
+  popularity: 78
+- id: emacs-search-back
+  editor: emacs
+  keys: "C-r"
+  mode: global
+  scope: emacs
+  title: "Search backward"
+  intents: ["search backwards", "find previous"]
+  tier: 2
+  popularity: 48
+- id: emacs-replace
+  editor: emacs
+  keys: "M-%"
+  mode: global
+  scope: emacs
+  title: "Query replace"
+  intents: ["find and replace", "substitute text"]
+  tier: 1
+  popularity: 65
+- id: emacs-other-window
+  editor: emacs
+  keys: "C-x o"
+  mode: global
+  scope: emacs
+  title: "Switch window"
+  intents: ["switch window", "next split", "other pane"]
+  tier: 1
+  popularity: 60
+- id: emacs-split-below
+  editor: emacs
+  keys: "C-x 2"
+  mode: global
+  scope: emacs
+  title: "Split window below"
+  intents: ["split window horizontally", "new split below"]
+  tier: 2
+  popularity: 52
+- id: emacs-split-right
+  editor: emacs
+  keys: "C-x 3"
+  mode: global
+  scope: emacs
+  title: "Split window right"
+  intents: ["split window vertically", "side by side"]
+  tier: 2
+  popularity: 52
+- id: emacs-one-window
+  editor: emacs
+  keys: "C-x 1"
+  mode: global
+  scope: emacs
+  title: "Keep only this window"
+  intents: ["close other windows", "maximize window", "unsplit"]
+  tier: 2
+  popularity: 48
+- id: emacs-close-window
+  editor: emacs
+  keys: "C-x 0"
+  mode: global
+  scope: emacs
+  title: "Close this window"
+  intents: ["close split", "delete window"]
+  tier: 2
+  popularity: 46
+- id: emacs-switch-buffer
+  editor: emacs
+  keys: "C-x b"
+  mode: global
+  scope: emacs
+  title: "Switch buffer"
+  intents: ["switch buffer", "change open file"]
+  tier: 1
+  popularity: 62
+- id: emacs-list-buffers
+  editor: emacs
+  keys: "C-x C-b"
+  mode: global
+  scope: emacs
+  title: "List buffers"
+  intents: ["list open buffers", "show open files"]
+  tier: 2
+  popularity: 42
+- id: emacs-kill-buffer
+  editor: emacs
+  keys: "C-x k"
+  mode: global
+  scope: emacs
+  title: "Close buffer"
+  intents: ["close file", "kill buffer"]
+  tier: 2
+  popularity: 48
+- id: emacs-comment
+  editor: emacs
+  keys: "M-;"
+  mode: global
+  scope: emacs
+  title: "Comment or uncomment"
+  intents: ["comment line", "toggle comment", "uncomment region"]
+  tier: 2
+  popularity: 46
+- id: emacs-indent-region
+  editor: emacs
+  keys: "C-M-\\"
+  mode: global
+  scope: emacs
+  title: "Indent region"
+  intents: ["indent selection", "format code", "fix indentation"]
+  tier: 3
+  popularity: 30
+- id: emacs-help-key
+  editor: emacs
+  keys: "C-h k"
+  mode: global
+  scope: emacs
+  title: "Describe a key"
+  intents: ["what does this key do", "describe keybinding", "help"]
+  tier: 2
+  popularity: 38
+- id: emacs-dired
+  editor: emacs
+  keys: "C-x d"
+  mode: global
+  scope: emacs
+  title: "Directory browser (dired)"
+  intents: ["file explorer", "browse folder", "open directory"]
+  tier: 2
+  popularity: 40
+- id: emacs-macro-start
+  editor: emacs
+  keys: "<f3>"
+  mode: global
+  scope: emacs
+  title: "Record macro"
+  intents: ["record macro", "start recording"]
+  tier: 3
+  popularity: 30
+- id: emacs-macro-run
+  editor: emacs
+  keys: "<f4>"
+  mode: global
+  scope: emacs
+  title: "Stop or replay macro"
+  intents: ["replay macro", "stop recording", "run macro"]
+  tier: 3
+  popularity: 30

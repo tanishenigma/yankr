@@ -10,11 +10,23 @@ initTheme();
 mountPalette();
 mountTooltips();
 
-const raw = import.meta.glob("./manual/vim/*.md", {
+const all = import.meta.glob("./manual/*/*.md", {
   query: "?raw",
   import: "default",
   eager: true,
 }) as Record<string, string>;
+
+// One manual per tool, picked with ?tool=. Vim is the default (and what the build prerenders).
+const NAMES: Record<string, string> = { vim: "Vim", tmux: "tmux", emacs: "Emacs", shell: "Shell", git: "Git" };
+const asked = new URLSearchParams(location.search).get("tool") ?? "";
+const tool = Object.hasOwn(NAMES, asked) ? asked : "vim";
+const raw = Object.fromEntries(Object.entries(all).filter(([path]) => path.startsWith(`./manual/${tool}/`)));
+const switcher = (): string =>
+  `<nav class="manual-tools" aria-label="Manuals">` +
+  Object.entries(NAMES)
+    .map(([id, name]) => `<a href="/learn/${id === "vim" ? "" : "?tool=" + id}"${id === tool ? ' aria-current="page"' : ""}>${name}</a>`)
+    .join("") +
+  `</nav>`;
 
 interface Lesson {
   slug: string;
@@ -59,7 +71,8 @@ const slBar = document.querySelector<HTMLElement>(".sl-bar")!;
 // Lesson markdown is authored in-repo (trusted), so innerHTML is fine here.
 main.innerHTML =
   `<header class="manual-head"><p class="eyebrow">yankr / learn</p>` +
-  `<h1 class="manual-title">Vim: the 20% that does 80%</h1>` +
+  `<h1 class="manual-title">${NAMES[tool]}: the 20% that does 80%</h1>` +
+  switcher() +
   `<p class="manual-sub">Short lessons, then every command. Model first, keys second. <kbd class="kbd">j</kbd>/<kbd class="kbd">k</kbd> scroll, <kbd class="kbd">n</kbd>/<kbd class="kbd">p</kbd> lesson, <kbd class="kbd">0</kbd>–<kbd class="kbd">9</kbd> jump, <kbd class="kbd">/</kbd> search, <kbd class="kbd">⌘K</kbd>/<kbd class="kbd">:</kbd> commands, <kbd class="kbd">?</kbd> help.</p></header>` +
   lessonSrc
     .map(
@@ -80,7 +93,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   return e;
 }
 
-const SCOPES: [string, string][] = [["vim", "Vim"], ["nvim", "Neovim"], ["lazyvim", "LazyVim"], ["plugin", "Plugins"]];
+const SCOPES: [string, string][] = [["vim", "Vim"], ["nvim", "Neovim"], ["lazyvim", "LazyVim"], ["plugin", "Plugins"], ["tmux", "tmux"], ["emacs", "Emacs"], ["shell", "Shell"], ["git", "Git"]];
 const MODES = ["normal", "insert", "visual", "operator", "command"];
 
 function buildReference(): HTMLElement {
@@ -124,7 +137,7 @@ function buildReference(): HTMLElement {
       for (const e of list) {
         const tr = el("tr");
         const kt = el("td", "ref-keys");
-        const human = humanKeys(e.keys);
+        const human = humanKeys(e.keys, e.editor);
         kt.append(el("code", "kbd", e.keys));
         if (human !== e.keys) kt.append(el("span", "ref-human", human));
         const tt = el("td", undefined, e.title);
